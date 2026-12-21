@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asistente de IA para emprender</title>
+<style>
+@font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
+:root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
+* { box-sizing: border-box; }
+html { background: var(--k); color: var(--w); scrollbar-width: none; }
+body { margin: 0; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; overflow-x: clip; text-align: center; }
+h1, h2 { font-family: M, sans-serif; margin: 0; line-height: 1.04; letter-spacing: -.02em; text-transform: uppercase; } em { font-style: normal; color: var(--y); }
+input, button { font: inherit; border-radius: 0; } :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The email form: the one thing the page asks for */
+.mail { width: 100%; max-width: 460px; margin: auto; }
+.mail input { display: block; width: 100%; height: 66px; border: 3px solid var(--y); background: #000; color: #fff; font-size: 20px; text-align: center; padding: 0 14px; } .mail input::placeholder { color: #9a9a9a; }
+.mail button { display: block; width: 100%; height: 70px; border: 0; background: var(--y); color: #000; font: 25px M; text-transform: uppercase; cursor: pointer; transition: transform .12s; } .mail button:hover { transform: scale(1.02); } .mail button:active { transform: scale(.97); }
+.mail input:focus { outline: 0; border-color: #fff; } .mail button:focus-visible { outline: 3px solid #000; outline-offset: -8px; }
+.mail p { font-size: 20px; margin: 16px 0 0; } .mail .ok { background: var(--y); color: #000; font: 20px M; padding: 40px 14px; }
+
+.hero { min-height: 82svh; padding: 9svh 20px 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px; background: var(--k); }
+.hero h1 { font-size: clamp(43px, 13vw, 84px); max-width: 14.5em; } .hero > p { margin: 0; font-size: clamp(19px, 5vw, 23px); line-height: 1.4; max-width: 25em; }
+.demo { position: relative; height: 680px; overflow: hidden; contain: strict; background: linear-gradient(var(--k), #2e2708 60%, #000); cursor: pointer; }
+.capa { will-change: transform, opacity; }
+.tit { position: absolute; inset: 22px 18px auto; } .tit > * { position: absolute; inset: 0 0 auto; font-size: clamp(32px, 9.6vw, 56px); opacity: 0; transition: opacity .22s, transform .3s; transform: translateY(22px); } .tit > .on { opacity: 1; transform: none; } .tit > .ya { transform: translateY(-22px); }
+.esc { position: absolute; left: 50%; top: 56%; width: 320px; height: 230px; margin: -115px 0 0 -160px; }
+.atras, .tapa { position: absolute; inset: 0; background: #d9b400; border-radius: 4px 12px 12px 12px; } .atras::before { content: ""; position: absolute; left: 0; top: -24px; width: 128px; height: 30px; background: #d9b400; border-radius: 10px 16px 0 0; }
+.tapa { background: var(--y); z-index: 4; transform-origin: bottom; color: #000; padding: 18px 20px; font: 22px/1.05 M; text-align: left; border-top: 2px solid #a88b00; }
+.hoja { position: absolute; left: 50%; top: 14px; width: 236px; height: 290px; margin-left: -118px; transform-origin: top; background: var(--w); color: #111; padding: 16px; z-index: 2; border: 1px solid #9c998b; font: 14px/1.6 Consolas, monospace; text-align: left; } .hoja b { font: 15px M; display: block; border-bottom: 3px solid #000; padding-bottom: 7px; margin-bottom: 9px; } .hoja mark { background: var(--y); } .linea { display: block; }
+.chip { position: absolute; left: 50%; top: 50%; z-index: 6; opacity: 0; } .chip > span { display: block; position: relative; translate: -50% -50%; background: #fff; color: #000; font: 16px/1.1 M; padding: 14px 16px; white-space: nowrap; }
+.chip s { position: absolute; left: 6px; right: 6px; top: 46%; height: 5px; background: #e02020; transform-origin: left; transform: scaleX(0); } .chip i { position: absolute; left: -12px; top: -15px; font-style: normal; font-size: 13px; background: #000; color: var(--y); border: 2px solid var(--y); padding: 4px 7px; transform: scale(0); }
+
+
+.yo { background: #000; color: #fff; padding: 80px 22px 90px; position: relative; } .yo > * { max-width: 560px; margin-left: auto; margin-right: auto; }
+.foto { position: relative; width: min(78vw, 360px); } .foto img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; } .foto b { position: absolute; left: 50%; bottom: -20px; background: var(--y); color: #000; font: 32px/1 M; padding: 10px 16px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
+.yo h2 { font-size: clamp(29px, 8.2vw, 48px); margin-top: 64px; } .yo p { font-size: 18.5px; margin-top: 18px; margin-bottom: 0; }
+.meta { border: 3px solid var(--y); margin-top: 38px; padding: 24px 12px; font-size: 18px; line-height: 1.35; } .meta b { display: block; font: clamp(46px, 14vw, 76px)/1.05 M; color: var(--y); letter-spacing: -.03em; }
+.redes { display: grid; gap: 12px; margin-top: 40px; } .redes a { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; color: #fff; text-decoration: none; border: 3px solid #fff; padding: 15px 18px; font: 19px M; } .redes a:hover { background: var(--y); border-color: var(--y); color: #000; } .redes svg { width: 34px; height: 34px; fill: currentColor; display: block; }
+.yo .mail { margin-top: 64px; }
+footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 26px 22px 34px; font-size: 14px; } footer p { margin: 0 auto 8px; max-width: 34em; }
+
+/* Background: a still pattern, nothing to compute while scrolling */
+body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 180deg at 50% -160px, #ffd40045 0deg, #ffd40030 24deg, #0000 34deg 326deg, #ffd40030 336deg, #ffd40045 360deg) 0 0 / 100% 1000px no-repeat; }
+.hero, .demo, .yo, footer { position: relative; z-index: 1; }
+.hero, .demo, .yo { background: none; }
+.c { position: absolute; left: 0; top: 0; width: 34px; height: 34px; opacity: 0; will-change: transform, opacity; background: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width=%2234%22 height=%2234%22%3E%3Cpath fill=%22%23d9b400%22 d=%22M0 12h11v4h15v18H0z%22%2F%3E%3Cpath fill=%22%23f5f5f0%22 d=%22M4 4h18v22H4z%22%2F%3E%3Cpath fill=%22%23FFD400%22 d=%22M0 34h26l6-12H6z%22%2F%3E%3C%2Fsvg%3E"); }
+.demo { border-bottom: 3px solid var(--w); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+#mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; }
+.meta { background: #000; } footer p { max-width: none; }
+</style></head><body>
+<header class="hero">
+  <h1>Empezá a emprender con <em>IA</em></h1>
+  <p id="que">Un asistente que valida tu idea, le pone una fecha límite y te organiza la semana.</p>
+  <div data-mail></div>
+</header>
+<section class="demo" id="demo" aria-label="Cómo funciona">
+  <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>quién sos</em></h2><h2>Le pone <em>fecha</em> a tu idea</h2><h2>Te saca <em>lo que sobra</em></h2><h2>Quedan <em>tres tareas</em></h2><h2>Todo en <em>una carpeta</em></h2></div>
+  <div class="esc capa" id="esc">
+    <div class="atras"></div>
+    <div class="hoja capa"><b>prioridades.md</b>Objetivo:<br>Esta semana:<br>Ahora no:</div>
+    <div class="hoja capa"><b>sobre-mi.md</b>Horas por semana: 10<br>Plata que arriesgo: poca<br>Lo que esquivo: <mark>vender</mark></div>
+    <div class="hoja capa"><b>mi-idea.md</b><span class="linea">Cliente: veterinarias</span><span class="linea">Número: 6 con el problema</span><span class="linea"><mark id="corte"></mark></span><span class="linea">Charlas: 0 de 20</span><span class="linea">Prórrogas: una sola</span></div>
+    <div class="tapa capa" id="tapa">asistente-<br>para-emprender</div>
+  </div>
+  <div id="chips"></div>
+</div></section>
+
+<section class="yo">
+  <div class="foto"><img src="foto.jpg" alt="Mateo Ulla"><b>Mateo Ulla</b></div>
+  <h2 id="titular">Estoy armando mi primer negocio. <em>Mirá cómo.</em></h2>
+  <p>Tengo 19 años y soy de Córdoba, Argentina. Programo desde los 14: arranqué solo, con cursos de Python, y después hice la tecnicatura en programación. En marzo empiezo Ingeniería en Sistemas.</p>
+  <p>Me gusta encontrar las tareas que le comen el tiempo a la gente y automatizarlas. En mi pasantía en ciberseguridad armé un sistema con IA que hacía la primera revisión de las alertas: de siete minutos a mano pasó a segundos.</p>
+  <p>También me tocó vender. Dirigí el equipo de patrocinios de un torneo intercolegial y cerré 33 acuerdos.</p>
+  <p>Ahora quiero juntar las dos cosas en un negocio mío. Cada semana cuento en un video cómo va.</p>
+  <div class="meta">Mi meta<b>USD 1.500</b>en un mes, antes del 1 de marzo</div>
+  <div class="redes">
+    <a href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener" aria-label="Instagram, @mateoullaaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.2A3.8 3.8 0 0 0 3.200 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200zM12 6.400a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200zm0 2.200a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800zM18 4.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg><span>@mateoullaaa</span></a>
+    <a href="https://www.tiktok.com/@mateoullaaa" target="_blank" rel="noopener" aria-label="TikTok, @mateoullaaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg><span>@mateoullaaa</span></a>
+    <a href="https://www.youtube.com/@mateoullaa" target="_blank" rel="noopener" aria-label="YouTube, @mateoullaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm4.700 4.400v7.200L16 12z"/></svg><span>@mateoullaa</span></a>
+  </div>
+  <div data-mail></div>
+</section>
+<footer><p>Uso tu mail solamente para enviarte mi asistente y sumarte a mi newsletter semanal. Podés darte de baja cuando quieras.</p><p>© Mateo Ulla, 2026</p></footer>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = v => Math.min(1, Math.max(0, v)), tramo = (p, a, b) => clamp((p - a) / (b - a)), suave = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+$$('[data-mail]').forEach(el => {
+  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button>Lo quiero</button></form><p>100% gratis</p>';
+  el.firstChild.onsubmit = e => { e.preventDefault();
+    // Kit form "Plantilla" (10364458): the beacon survives the jump to videos.html
+    const d = new FormData(); d.append('email_address', el.querySelector('input').value);
+    navigator.sendBeacon('https://app.kit.com/forms/10364458/subscriptions', d);
+    try { sessionStorage.setItem('mail', el.querySelector('input').value); } catch {} location.href = 'videos.html'; };
+});
+const corte = new Date(); corte.setDate(corte.getDate() + 30);
+$('#corte').textContent = 'Se corta: ' + corte.toLocaleDateString('es-AR', { day: 'numeric', month: 'long' });
+const C = [['Hacer el logo', -80, -130, -8], ['Diseñar la web', 66, -78, 6], ['Hablar con 5 veterinarias', -28, -22, -3, 'LUN'], ['Imprimir tarjetas', 72, 34, 9], ['Mandar 10 mensajes', -60, 88, 4, 'MIÉ'], ['Otro Instagram', 74, 138, -7], ['Pedir una seña', -66, 186, 5, 'VIE']];
+$('#chips').innerHTML = C.map(c => `<div class="chip capa"><span>${c[0]}${c[4] ? `<i>${c[4]}</i>` : '<s></s>'}</span></div>`).join('');
+const demo = $('#demo'), esc = $('#esc'), tapa = $('#tapa'), hojas = $$('.hoja'), lineas = $$('.linea'), tit = [...$('#tit').children];
+const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i, orden: C.slice(0, i).filter(c => c[4]).length }));
+const ABANICO = [[-62, -118, -13], [0, -150, 0], [62, -118, 13]];
+let titulo = -1;
+
+// Only transform and opacity change here, so the browser never has to lay the page out again
+function pinta(p) {
+  const abre = suave(tramo(p, .05, .16)), cierra = suave(tramo(p, .85, .94)), guarda = suave(tramo(p, .47, .55)), saca = suave(tramo(p, .11, .23)), frente = suave(tramo(p, .26, .34));
+  const abajo = 290 * suave(tramo(p, .49, .57)) * (1 - cierra);
+  esc.style.transform = `translate3d(0,${abajo}px,0)`;
+  tapa.style.transform = `perspective(1000px) rotateX(${-78 * abre * (1 - cierra)}deg)`;
+  hojas.forEach((h, i) => {
+    let [x, y, r] = ABANICO[i], e = mix(.7, 1, saca); x *= saca; y *= saca; r *= saca;
+    if (i === 2) { x = mix(x, 0, frente); y = mix(y, -105, frente); r = mix(r, -2, frente); e = mix(e, 1.2, frente); }
+    const z = i === 2 && p > .25 && p < .53 ? '7' : '2'; if (h.style.zIndex !== z) h.style.zIndex = z;
+    h.style.transform = `translate3d(${x * (1 - guarda)}px,${y * (1 - guarda)}px,0) rotate(${r * (1 - guarda)}deg) scale(${mix(e, .7, guarda)})`;
+  });
+  lineas.forEach((l, i) => { const k = tramo(p, .31 + i * .026, .34 + i * .026); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -14}px)`; });
+  chips.forEach(({ el, marca, d: [, x, y, r, dia], i, orden }) => {
+    const sale = suave(tramo(p, .52 + i * .008, .6 + i * .008)); let px = x * sale, py = mix(330, y, sale), pr = r * sale, op = Math.min(1, sale * 2);
+    if (dia) { const k = suave(tramo(p, .74, .8)), v = suave(tramo(p, .84, .9)); px = mix(px, 0, k); py = mix(mix(py, -70 + orden * 84, k), 250, v); pr *= 1 - k; op *= 1 - v; marca.style.transform = `scale(${k})`; }
+    else { marca.style.transform = `scaleX(${tramo(p, .63 + i * .01, .66 + i * .01)})`; const k = tramo(p, .68 + i * .01, .77 + i * .01); py += k * k * 900; pr += k * 50; if (k === 1) op = 0; }
+    el.style.opacity = op; el.style.transform = `translate3d(${px}px,${py}px,0) rotate(${pr}deg)`;
+  });
+  const t = p < .06 ? 0 : p < .26 ? 1 : p < .52 ? 2 : p < .74 ? 3 : p < .87 ? 4 : 5;
+  if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); }
+}
+// Tap right goes forward, tap left goes back, in a loop
+const PARADAS = [0, .245, .46, .627, .82, 1], mundo = $('#mundo');
+let P = 0, anim = 0, n = 0, tocado = false;
+function pone(p) { P = clamp(p); pinta(P); }
+function va(a, ms, luego) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, suave(k))); if (k < 1) anim = requestAnimationFrame(f); else if (luego) luego(); }; anim = requestAnimationFrame(f); }
+// The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
+function mueveA(d) {
+  tocado = true;
+  if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
+  n += d; va(PARADAS[n], Math.max(500, Math.abs(PARADAS[n] - P) * 4200));
+}
+demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
+demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'Enter') mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
+// The whole scene scales so that it always fits the screen together with its hint
+let ancho = 0;
+function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, innerWidth / 375, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; mundo.style.transform = `scale(${e})`; }
+ajusta(); addEventListener('resize', ajusta);
+pone(0);
+
+</script></body></html>
