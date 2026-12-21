@@ -93,11 +93,14 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const clamp = v => Math.min(1, Math.max(0, v)), tramo = (p, a, b) => clamp((p - a) / (b - a)), suave = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
 $$('[data-mail]').forEach(el => {
   el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button>Lo quiero</button></form><p>100% gratis</p>';
-  el.firstChild.onsubmit = e => { e.preventDefault();
-    // Kit form "Plantilla" (10364458): the beacon survives the jump to videos.html
-    const d = new FormData(); d.append('email_address', el.querySelector('input').value);
-    navigator.sendBeacon('https://app.kit.com/forms/10364458/subscriptions', d);
-    try { sessionStorage.setItem('mail', el.querySelector('input').value); } catch {} location.href = 'videos.html'; };
+  el.firstChild.onsubmit = async e => { e.preventDefault();
+    // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
+    // so the answer is read and, if so, the person goes there instead of videos.html
+    const mail = el.querySelector('input').value, d = new FormData(); d.append('email_address', mail);
+    el.querySelector('button').disabled = true;
+    let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
+    try { sessionStorage.setItem('mail', mail); } catch {}
+    location.href = r.status === 'quarantined' && r.url ? r.url : 'videos.html'; };
 });
 const corte = new Date(); corte.setDate(corte.getDate() + 30);
 $('#corte').textContent = 'Se corta: ' + corte.toLocaleDateString('es-AR', { day: 'numeric', month: 'long' });

@@ -63,8 +63,12 @@ if (mail) { $('antes').hidden = $('no').hidden = false; $('mail').value = mail; 
 
 // Kit form "Lista de espera"
 const LISTA = '10364477';
-function termina(si) {
-  if (si && LISTA) { const d = new FormData(); d.append('email_address', $('mail').value); navigator.sendBeacon(`https://app.kit.com/forms/${LISTA}/subscriptions`, d); }
+async function termina(si) {
+  if (si && LISTA) {
+    const d = new FormData(); d.append('email_address', $('mail').value);
+    let r = {}; try { r = await (await fetch(`https://app.kit.com/forms/${LISTA}/subscriptions`, { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
+    if (r.status === 'quarantined' && r.url) { location.href = r.url; return; }  // Kit's check page, see index.html
+  }
   try { sessionStorage.removeItem('mail'); } catch {}
   $('titulo').innerHTML = si ? 'Ya estás en <em>la lista</em>' : 'Tu asistente está <em>en tu mail</em>';
   $('detalle').textContent = (si ? 'Te escribo cuando el servicio esté listo. ' : '') + (mail ? 'Ya te mandé el asistente. Si no lo ves, buscalo en spam.' : '');
