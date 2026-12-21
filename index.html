@@ -46,6 +46,13 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 .demo { border-bottom: 3px solid var(--w); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
 #mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; }
 .meta { background: #000; } footer p { max-width: none; }
+/* First-visit hint: a pulsing tap on the right half, gone for good after the first tap (picked 2026-12-21) */
+.pista { position: absolute; z-index: 5; pointer-events: none; transition: opacity .35s; } .demo.ya .pista { opacity: 0; }
+.toque { right: 18%; top: 52%; width: 64px; height: 64px; margin: -32px -32px 0 0; }
+.toque i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--y); animation: onda 1.6s ease-out infinite; } .toque i + i { animation-delay: .8s; }
+.toque b { position: absolute; inset: 22px; border-radius: 50%; background: var(--y); animation: late 1.6s ease-in-out infinite; }
+@keyframes onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes late { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
 </style></head><body>
 <header class="hero">
   <h1>Empezá a emprender con <em>IA</em></h1>
@@ -53,6 +60,7 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
   <div data-mail></div>
 </header>
 <section class="demo" id="demo" aria-label="Cómo funciona">
+  <div class="pista toque" aria-hidden="true"><i></i><i></i><b></b></div>
   <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>quién sos</em></h2><h2>Le pone <em>fecha</em> a tu idea</h2><h2>Te saca <em>lo que sobra</em></h2><h2>Quedan <em>tres tareas</em></h2><h2>Todo en <em>una carpeta</em></h2></div>
   <div class="esc capa" id="esc">
     <div class="atras"></div>
@@ -129,7 +137,7 @@ function pone(p) { P = clamp(p); pinta(P); }
 function va(a, ms, luego) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, suave(k))); if (k < 1) anim = requestAnimationFrame(f); else if (luego) luego(); }; anim = requestAnimationFrame(f); }
 // The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
 function mueveA(d) {
-  tocado = true;
+  tocado = true; demo.classList.add('ya');
   if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
   n += d; va(PARADAS[n], Math.max(500, Math.abs(PARADAS[n] - P) * 4200));
 }
