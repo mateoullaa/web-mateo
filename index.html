@@ -46,17 +46,15 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 .demo { border-bottom: 3px solid var(--w); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
 #mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; }
 .meta { background: #000; } footer p { max-width: none; }
-/* First-visit hint: a pulsing tap on the right half, gone for good after the first tap (picked 2026-12-21) */
-.pista { position: absolute; z-index: 5; pointer-events: none; transition: opacity .35s; } .demo.ya .pista { opacity: 0; }
-.toque { right: 18%; top: 52%; width: 64px; height: 64px; margin: -32px -32px 0 0; }
-.toque i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--y); animation: onda 1.6s ease-out infinite; } .toque i + i { animation-delay: .8s; }
-.toque b { position: absolute; inset: 22px; border-radius: 50%; background: var(--y); animation: late 1.6s ease-in-out infinite; }
-@keyframes onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
-@keyframes late { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
-/* Phones: a narrower beam so its edges stay on screen, and the tap hint below the folder (yellow on yellow hid it) */
+/* Arrows: back and forward, beside the folder; on phones, at the bottom corners */
+.flecha { position: absolute; z-index: 5; top: 56%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border: 3px solid var(--y); border-radius: 50%; background: #000; color: var(--y); cursor: pointer; touch-action: manipulation; }
+.flecha svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 4; } .flecha:active { background: var(--y); color: #000; }
+.flecha.atr { transform: translateX(-280px); } .flecha.ade { transform: translateX(280px); }
+@media (hover: hover) { .flecha:hover { background: var(--y); color: #000; } }
+/* Phones: a narrower beam so its edges stay on screen */
 @media (max-width: 700px) {
   body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
-  .toque { top: 84%; }
+  .flecha { top: auto; bottom: 10px; width: 44px; height: 44px; margin: 0; } .flecha.atr { left: 16px; transform: none; } .flecha.ade { left: auto; right: 16px; transform: none; }
 }
 </style></head><body>
 <header class="hero">
@@ -65,7 +63,8 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
   <div data-mail></div>
 </header>
 <section class="demo" id="demo" aria-label="Cómo funciona">
-  <div class="pista toque" aria-hidden="true"><i></i><i></i><b></b></div>
+  <button class="flecha atr" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="flecha ade" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>quién sos</em></h2><h2>Le pone <em>fecha</em> a tu idea</h2><h2>Te saca <em>lo que sobra</em></h2><h2>Quedan <em>tres tareas</em></h2><h2>Todo en <em>una carpeta</em></h2></div>
   <div class="esc capa" id="esc">
     <div class="atras"></div>
@@ -145,12 +144,13 @@ function pone(p) { P = clamp(p); pinta(P); }
 function va(a, ms, luego) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, suave(k))); if (k < 1) anim = requestAnimationFrame(f); else if (luego) luego(); }; anim = requestAnimationFrame(f); }
 // The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
 function mueveA(d) {
-  tocado = true; demo.classList.add('ya');
+  tocado = true;
   if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
   n += d; va(PARADAS[n], Math.max(500, Math.abs(PARADAS[n] - P) * 4200));
 }
+$$('.flecha').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); mueveA(b.classList.contains('atr') ? -1 : 1); }));
 demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
-demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'Enter') mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
+demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === demo)) mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
 // The whole scene scales so that it always fits the screen together with its hint
 let ancho = 0;
 function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, innerWidth / 375, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; mundo.style.transform = `scale(${e})`; }
