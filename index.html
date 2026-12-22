@@ -53,6 +53,11 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 .toque b { position: absolute; inset: 22px; border-radius: 50%; background: var(--y); animation: late 1.6s ease-in-out infinite; }
 @keyframes onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 @keyframes late { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
+/* Phones: a narrower beam so its edges stay on screen, and the tap hint below the folder (yellow on yellow hid it) */
+@media (max-width: 700px) {
+  body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
+  .toque { top: 84%; }
+}
 </style></head><body>
 <header class="hero">
   <h1>Empezá a emprender con <em>IA</em></h1>

@@ -29,6 +29,10 @@ footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 
 .g .ancho { grid-column: 1 / -1; background: var(--y); color: #000; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; } .ancho h2 { font-size: 36px; text-transform: uppercase; } .ancho h2 b { color: #000; font-size: 18px; } .ancho svg { width: 150px; flex: none; }
 .mini { background: #000; border: 2px solid var(--w); aspect-ratio: 16/9; display: grid; place-content: center; text-align: center; font: 13px/1.05 M; } .mini b { font-size: 36px; color: var(--y); }
 .bajo { font-size: 14px; line-height: 1.3; } .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .redes span { background: #000; display: grid; place-items: center; height: 52px; } .redes svg { width: 28px; height: 28px; fill: #fff; }
+/* Phones: a narrower beam so its edges stay on screen, same as index.html */
+@media (max-width: 700px) {
+  body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
+}
 </style></head><body>
 <main id="pregunta">
   <p class="antes" id="antes" hidden>Una última pregunta</p>
