@@ -46,17 +46,22 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 .demo { border-bottom: 3px solid var(--w); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
 #mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; }
 .meta { background: #000; } footer p { max-width: none; }
-/* Arrows: back and forward, beside the folder; on phones, at the bottom corners */
+/* Arrows: back and forward, beside the folder; on phones, in the free strip under the title, around the step dots */
 .flecha { position: absolute; z-index: 5; top: 56%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border: 3px solid var(--y); border-radius: 50%; background: #000; color: var(--y); cursor: pointer; touch-action: manipulation; }
 .flecha svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 4; } .flecha:active { background: var(--y); color: #000; }
 .flecha.atr { transform: translateX(-280px); } .flecha.ade { transform: translateX(280px); }
+.pasos { display: none; }
 @media (hover: hover) { .flecha:hover { background: var(--y); color: #000; } }
 /* Sheets of the folder scene */
 .demo .hoja { width: 256px; height: 330px; margin-left: -128px; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; } .hoja i { display: block; font: 13px M; margin-top: 8px; } #ficha .linea { margin-bottom: 10px; }
 /* Phones: a narrower beam so its edges stay on screen */
 @media (max-width: 700px) {
   body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
-  .flecha { top: auto; bottom: 10px; width: 44px; height: 44px; margin: 0; } .flecha.atr { left: 16px; transform: none; } .flecha.ade { left: auto; right: 16px; transform: none; }
+  .flecha { top: calc(134px * var(--e, 1)); width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: var(--y); color: #000; } .flecha:active { background: #fff; } .flecha svg { width: 22px; height: 22px; }
+  .flecha.atr { transform: translateX(-88px); } .flecha.ade { transform: translateX(88px); }
+  .tit > * { font-size: clamp(32px, 9.6vw, 42px); }
+  .esc { margin-top: -91px; } .chip { top: calc(50% + 24px); }  /* the scene goes 24px down to leave the strip free */
+  .pasos { position: absolute; z-index: 5; top: calc(134px * var(--e, 1)); left: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; pointer-events: none; } .pasos i { width: 8px; height: 8px; border-radius: 50%; background: #6b6b66; } .pasos .on { background: var(--y); transform: scale(1.35); }
 }
 </style></head><body>
 <header class="hero">
@@ -67,6 +72,7 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 <section class="demo" id="demo" aria-label="Cómo funciona">
   <button class="flecha atr" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button class="flecha ade" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="pasos" id="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>qué hacés</em></h2><h2>Descarta lo <em>genérico</em></h2><h2>Quedan <em>tres ideas</em></h2><h2>Te escribe <em>los videos</em></h2><h2>Vos solo <em>grabás</em></h2></div>
   <div class="esc capa" id="esc">
     <div class="atras"></div>
@@ -112,7 +118,7 @@ $$('[data-mail]').forEach(el => {
 // Seven ideas come out, the generic ones fall, three stay. [text, x, y, tilt, number if it stays]
 const C = [['5 herramientas de IA', -70, -130, -7], ['Un día en mi vida', 72, -84, 5], ['Contá los turnos que perdés', -26, -34, -3, 1], ['Frase motivadora', 74, 24, 5], ['No le pongas IA a todo', -58, 74, 4, 2], ['La IA es el futuro', 74, 122, -4], ['El día que se equivocó', -34, 176, 3, 3]];
 $('#chips').innerHTML = C.map(([t, , , , k]) => `<div class="chip capa"><span>${t}${k ? `<i>${k}</i>` : '<s></s>'}</span></div>`).join('');
-const demo = $('#demo'), mundo = $('#mundo'), esc = $('#esc'), tapa = $('#tapa'), ficha = $('#ficha'), videos = $$('.video'), tit = [...$('#tit').children];
+const demo = $('#demo'), mundo = $('#mundo'), esc = $('#esc'), tapa = $('#tapa'), ficha = $('#ficha'), videos = $$('.video'), tit = [...$('#tit').children], pasos = [...$('#pasos').children];
 const lFicha = [...ficha.querySelectorAll('.linea')], lVideo = $$('.video .linea');
 const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i }));
 const ABANICO = [[46, -122, 9, 1.04], [-46, -122, -9, 1.04], [0, -110, 0, 1.12]];  // Video 3, Video 2, Video 1 in front
@@ -138,7 +144,7 @@ function pinta(p) {
     el.style.opacity = op; el.style.transform = `translate3d(${px}px,${py}px,0) rotate(${pr}deg)`;
   });
   const t = p < .05 ? 0 : p < .24 ? 1 : p < .43 ? 2 : p < .6 ? 3 : p < .9 ? 4 : 5;
-  if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); }
+  if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); pasos.forEach((e, i) => { e.className = i === t ? 'on' : ''; }); }
 }
 // Tap right goes forward, tap left goes back, in a loop
 const PARADAS = [0, .205, .4, .56, .84, 1];
@@ -156,7 +162,7 @@ demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mu
 demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === demo)) mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
 // The whole scene scales so that it always fits the screen together with its hint
 let ancho = 0;
-function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, innerWidth / 375, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; mundo.style.transform = `scale(${e})`; }
+function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, innerWidth / 375, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; demo.style.setProperty('--e', e); mundo.style.transform = `scale(${e})`; }
 ajusta(); addEventListener('resize', ajusta);
 pone(0);
 
