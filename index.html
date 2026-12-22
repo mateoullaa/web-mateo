@@ -102,12 +102,12 @@ $$('[data-mail]').forEach(el => {
   el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button>Lo quiero</button></form><p>100% gratis</p>';
   el.firstChild.onsubmit = async e => { e.preventDefault();
     // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
-    // so the answer is read and, if so, the person goes there instead of videos.html
+    // so the answer is read and, if so, the person goes there instead of lista.html
     const mail = el.querySelector('input').value, d = new FormData(); d.append('email_address', mail);
     el.querySelector('button').disabled = true;
     let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
     try { sessionStorage.setItem('mail', mail); } catch {}
-    location.href = r.status === 'quarantined' && r.url ? r.url : 'videos.html'; };
+    location.href = r.status === 'quarantined' && r.url ? r.url : 'lista.html'; };
 });
 // Seven ideas come out, the generic ones fall, three stay. [text, x, y, tilt, number if it stays]
 const C = [['5 herramientas de IA', -70, -130, -7], ['Un día en mi vida', 72, -84, 5], ['Contá los turnos que perdés', -26, -34, -3, 1], ['Frase motivadora', 74, 24, 5], ['No le pongas IA a todo', -58, 74, 4, 2], ['La IA es el futuro', 74, 122, -4], ['El día que se equivocó', -34, 176, 3, 3]];
