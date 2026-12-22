@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tus videos, de punta a punta</title>
+<title>Que editar no te frene para publicar</title>
 <style>
 @font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
 :root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
@@ -29,16 +29,52 @@ footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 
 .g .ancho { grid-column: 1 / -1; background: var(--y); color: #000; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; } .ancho h2 { font-size: 36px; text-transform: uppercase; } .ancho h2 b { color: #000; font-size: 18px; } .ancho svg { width: 150px; flex: none; }
 .mini { background: #000; border: 2px solid var(--w); aspect-ratio: 16/9; display: grid; place-content: center; text-align: center; font: 13px/1.05 M; } .mini b { font-size: 36px; color: var(--y); }
 .bajo { font-size: 14px; line-height: 1.3; } .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .redes span { background: #000; display: grid; place-items: center; height: 52px; } .redes svg { width: 28px; height: 28px; fill: #fff; }
+/* Offer */
+main { max-width: 760px; justify-content: flex-start; padding-top: 6svh; gap: 28px; } section { display: flex; flex-direction: column; gap: 24px; } h2.t { font: clamp(28px, 7.6vw, 44px)/1.08 M; letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
+.aviso { background: var(--y); color: #000; padding: 14px 18px; font-size: 17px; line-height: 1.35; } .aviso b { font: 18px M; display: block; }
+/* Before and after, each with its own player */
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .par > div { min-width: 0; } .par h3 { font: 24px/1.15 M; margin: 0 0 10px; } .par .des h3 { color: var(--y); }
+.vid { position: relative; background: #000; aspect-ratio: 9/16; overflow: hidden; } .des .vid { outline: 4px solid var(--y); } .vid video { width: 100%; height: 100%; object-fit: cover; display: block; } .vid video:fullscreen { object-fit: contain; background: #000; }
+.vid button, .ctl button { border: 0; padding: 0; cursor: pointer; color: #fff; background: none; display: grid; place-items: center; } .vid svg, .ctl svg { width: 24px; height: 24px; fill: currentColor; display: block; }
+.vid .play { position: absolute; inset: 0; width: 100%; } .play span { width: 68px; height: 68px; border-radius: 50%; background: var(--y); color: #000; display: grid; place-items: center; } .play svg { width: 28px; height: 28px; margin-left: 5px; } .sonando .play span { opacity: 0; }
+.vid .amp { position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; background: #000a; }
+.ctl { background: #1d1d1d; padding: 6px 8px 8px; margin-top: 4px; } .ctl div { display: grid; grid-template-columns: repeat(3, 1fr); } .ctl button { height: 44px; font: 15px M; } .ctl button:hover, .vid .amp:hover { color: var(--y); } .ctl small { display: block; font-size: 13px; color: #cfcfcf; font-variant-numeric: tabular-nums; }
+.ctl input { appearance: none; -webkit-appearance: none; height: 26px; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; --p: 0%; } .ctl input:focus { background: none; }
+.ctl input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--y) var(--p), #555 var(--p)); } .ctl input::-moz-range-track { height: 6px; background: linear-gradient(90deg, var(--y) var(--p), #555 var(--p)); }
+.ctl input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--y); } .ctl input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--y); }
+.oferta { border: 3px solid var(--y); background: #000; padding: 30px 18px; gap: 16px; align-items: center; } .oferta .precio { font: clamp(54px, 17vw, 92px)/1 M; color: var(--y); letter-spacing: -.03em; } .oferta .que { font: clamp(22px, 6vw, 30px)/1.1 M; }
+.cta { display: grid; place-items: center; width: 100%; max-width: 460px; min-height: 78px; margin: 6px 0; background: var(--y); color: #000; border: 4px solid #fff; font: 23px/1.15 M; text-decoration: none; padding: 10px; transition: transform .12s, background .12s, color .12s; } .cta:active { transform: scale(.97); }
+@media (hover: hover) { .cta:hover { transform: scale(1.04); background: #000; color: var(--y); } }
+.pasos { list-style: none; padding: 0; margin: 8px auto 0; width: 100%; max-width: 460px; text-align: left; display: grid; gap: 18px; font-size: 17px; line-height: 1.4; } .pasos li { display: grid; grid-template-columns: 40px 1fr; } .pasos li > b { font: 30px/1 M; color: var(--y); } .pasos li { align-items: start; } .pasos strong { display: block; font: 19px/1.2 M; margin: 4px 0 3px; }
+.g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 380px) { .g .ancho svg { width: 104px; } .g .ancho { padding: 14px; } .g .ancho h2 { font-size: 31px; } .g li { padding: 11px; } .ctl button { font-size: 13px; } }
+.espera { border-top: 1px solid #333; padding-top: 52px; margin-top: 28px; }
 /* Phones: a narrower beam so its edges stay on screen, same as index.html */
 @media (max-width: 700px) {
   body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
 }
 </style></head><body>
-<main id="pregunta">
-  <p class="antes" id="antes" hidden>Una última pregunta</p>
-  <h1>¿Querés subir <em>videos</em> y no sabés qué decir ni cómo editarlos?</h1>
-  <p class="texto">Estoy armando un servicio que hace todo el proceso por vos, de punta a punta.</p>
-  <ol class="g">
+<main>
+  <p class="aviso" id="aviso" hidden><b>Tu asistente ya está en tu mail</b>Si no lo ves, buscalo en spam.</p>
+  <h1>Que editar no te <em>frene</em> para publicar</h1>
+  <p class="texto">Te devuelvo tu video listo para subir: con cortes, subtítulos, música y animaciones que muestran lo que decís.</p>
+  <div class="par">
+    <div><h3>Antes</h3><div class="rep" data-d="80.5"><div class="vid"><video src="antes.mp4" poster="antes.jpg" preload="metadata" playsinline></video><button class="play" type="button" aria-label="Reproducir o pausar: antes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></span></button><button class="amp" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
+      <div class="ctl"><input type="range" min="0" max="80.5" step="0.1" value="0" aria-label="Avance del video"><small></small><div><button type="button" data-s="-10" aria-label="Atrás 10 segundos">-10 s</button><button type="button" class="pp" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></button><button type="button" data-s="10" aria-label="Adelante 10 segundos">+10 s</button></div></div></div></div>
+    <div class="des"><h3>Después</h3><div class="rep" data-d="51.7"><div class="vid"><video src="despues.mp4" poster="despues.jpg" preload="metadata" playsinline></video><button class="play" type="button" aria-label="Reproducir o pausar: después"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></span></button><button class="amp" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
+      <div class="ctl"><input type="range" min="0" max="51.7" step="0.1" value="0" aria-label="Avance del video"><small></small><div><button type="button" data-s="-10" aria-label="Atrás 10 segundos">-10 s</button><button type="button" class="pp" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></button><button type="button" data-s="10" aria-label="Adelante 10 segundos">+10 s</button></div></div></div></div>
+  </div>
+  <section class="oferta">
+    <p class="que">3 shorts editados</p>
+    <p class="precio">USD 30</p>
+    <p class="texto">Precio para los primeros 10 clientes</p>
+    <a class="cta" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Quiero mis 3 shorts</a>
+    <ol class="pasos"><li><b>1</b><span><strong>Me mandás los videos</strong>Por Instagram, tal como salieron de la grabación.</span></li><li><b>2</b><span><strong>Los reviso con vos</strong>Te digo si están aprobados o si es necesario regrabar algo.</span></li><li><b>3</b><span><strong>Realizás el pago</strong></span></li><li><b>4</b><span><strong>Los publicás</strong>Te entrego los 3 shorts terminados.</span></li></ol>
+  </section>
+  <section class="espera" id="pregunta">
+    <h2 class="t">¿Y si no tuvieras que hacer <em>nada más que grabar</em>?</h2>
+    <p class="texto">Estoy armando un servicio que hace todo el proceso por vos, de punta a punta.</p>
+    <ol class="g">
   <li><h2><b>1</b>Te entrevista</h2><div class="v"><span class="q">¿Qué hacés?</span><span class="q r">Estoy armando un negocio con IA</span><span class="q">¿Qué te pasó esta semana?</span><span class="q r">Cerré mi negocio</span></div></li>
   <li><h2><b>2</b>Escribe tu guion</h2><div class="v"><div class="hoja"><b>Hook</b><mark>Cerré mi primer negocio antes de cobrar un peso.</mark><i></i><i></i><b>CTA</b><mark>Seguime y mirá cómo sigue.</mark></div><span class="bajo">Con hooks y CTAs según tu contenido y tus analíticas</span></div></li>
   <li class="ancho"><h2><b>3</b>Grabás</h2><svg viewBox="0,0,150,130" aria-hidden="true"><rect x="39" y="3" width="72" height="124" rx="11" fill="#000"/><rect x="45" y="11" width="60" height="92" fill="#f5f5f0"/><circle cx="75" cy="47" r="14" fill="#000"/><path d="M49 103c0-22 10-34 26-34s26 12 26 34z" fill="#000"/><circle cx="75" cy="115" r="7" fill="#e02020"/><path d="M27 38v-14h14M123 38v-14h-14M27 92v14h14M123 92v14h-14" transform="translate(0 0)" fill="none" stroke="#000" stroke-width="4"/></svg></li>
@@ -47,37 +83,41 @@ footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 
   <li><h2><b>6</b>Publica en tus redes</h2><div class="v"><div class="redes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm4.700 4.400v7.200L16 12z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.2A3.8 3.8 0 0 0 3.200 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200zM12 6.400a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200zm0 2.200a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800zM18 4.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M2 8.500h4.500V22H2zM4.250 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM9 8.500h4.300v1.900c.7-1.200 2.200-2.200 4.200-2.200 3.700 0 4.800 2.300 4.800 5.900V22h-4.500v-7c0-1.800-.4-3.100-2.100-3.100s-2.200 1.300-2.200 3.100v7H9z"/></svg></span></div></div></li>
   <li><h2><b>7</b>Te da las analíticas</h2><div class="v"><svg viewBox="0,0,140,70" aria-hidden="true"><path d="M0 48h26v22H0zM38 40h26v30H38zM76 26h26v44H76z" fill="#6b6b6b"/><path d="M114 4h26v66h-26z" fill="#FFD400"/></svg><span class="bajo">Con esa información aprende, y el próximo sale mejor</span></div></li>
   </ol>
-  <form id="form">
-    <input id="mail" type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email">
-    <button class="si">Sí, sumame a la lista</button>
-    <button class="no" id="no" type="button" hidden>No me interesa, llevame al freebie</button>
-  </form>
+    <form id="form"><input id="mail" type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button class="si">Sí, sumame a la lista</button></form>
+  </section>
+  <section class="espera" id="listo" hidden><h2 class="t" id="titulo" tabindex="-1">Ya estás en <em>la lista</em></h2><p class="texto">Te escribo cuando el servicio esté listo.</p></section>
 </main>
-<main id="listo" hidden>
-  <h1 id="titulo" tabindex="-1"></h1>
-  <p class="texto" id="detalle"></p>
-  <p><a class="volver" href="index.html">Volver al inicio</a></p>
-</main>
-<footer><p>Si te sumás a la lista, uso tu mail para avisarte sobre este servicio. Podés darte de baja cuando quieras.</p><p>© Mateo Ulla, 2026</p></footer>
+<footer><p>Si te sumás a la lista, uso tu mail para avisarte sobre este servicio. Podés darte de baja cuando quieras.</p><p>Música del video: Airport Lounge, de Kevin MacLeod (incompetech.com), con licencia <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p><p>© Mateo Ulla, 2026</p></footer>
 <script>
-// Two ways in: right after asking for the freebie (the email is already known), or straight from a link
+// Players: a progress bar, 10 seconds back or forward, full screen. One video sounds at a time
+const reps = [...document.querySelectorAll('.rep')], mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const VA = 'M4 2l18 10L4 22z', PARA = 'M5 3h5v18H5zM14 3h5v18h-5z';
+reps.forEach(r => {
+  const v = r.querySelector('video'), barra = r.querySelector('input'), hora = r.querySelector('small'), total = +r.dataset.d;
+  const pinta = () => { const t = Math.min(v.currentTime, total); barra.value = t; barra.style.setProperty('--p', t / total * 100 + '%'); hora.textContent = mmss(t) + ' / ' + mmss(total); };
+  const estado = () => { r.classList.toggle('sonando', !v.paused); r.querySelector('.pp path').setAttribute('d', v.paused ? VA : PARA); };
+  const toca = () => { if (v.paused) { reps.forEach(o => o !== r && o.querySelector('video').pause()); v.play(); } else v.pause(); };
+  r.querySelector('.play').onclick = r.querySelector('.pp').onclick = toca;
+  barra.oninput = () => { v.currentTime = +barra.value; pinta(); };
+  r.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { v.currentTime = Math.max(0, Math.min(total - .1, v.currentTime + +b.dataset.s)); pinta(); });
+  r.querySelector('.amp').onclick = () => v.requestFullscreen ? v.requestFullscreen() : v.webkitEnterFullscreen && v.webkitEnterFullscreen();  // iPhone only has the second one
+  v.ontimeupdate = v.onseeked = pinta; v.onplay = v.onpause = v.onended = estado; pinta();
+});
+
+// Two ways in: right after asking for the freebie (the email is already known), or from the assistant's link
 const $ = id => document.getElementById(id);
 let mail = ''; try { mail = sessionStorage.getItem('mail') || ''; } catch {}
-if (mail) { $('antes').hidden = $('no').hidden = false; $('mail').value = mail; $('mail').hidden = true; }
+if (mail) { $('aviso').hidden = false; $('mail').value = mail; $('mail').hidden = true; }
 
 // Kit form "Lista de espera"
 const LISTA = '10364477';
-async function termina(si) {
-  if (si && LISTA) {
+$('form').onsubmit = async e => { e.preventDefault();
+  {
     const d = new FormData(); d.append('email_address', $('mail').value);
     let r = {}; try { r = await (await fetch(`https://app.kit.com/forms/${LISTA}/subscriptions`, { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
     if (r.status === 'quarantined' && r.url) { location.href = r.url; return; }  // Kit's check page, see index.html
   }
   try { sessionStorage.removeItem('mail'); } catch {}
-  $('titulo').innerHTML = si ? 'Ya estás en <em>la lista</em>' : 'Tu asistente está <em>en tu mail</em>';
-  $('detalle').textContent = (si ? 'Te escribo cuando el servicio esté listo. ' : '') + (mail ? 'Ya te mandé el asistente. Si no lo ves, buscalo en spam.' : '');
   $('pregunta').hidden = true; $('listo').hidden = false; $('titulo').focus();
-}
-$('form').onsubmit = e => { e.preventDefault(); termina(true); };
-$('no').onclick = () => termina(false);
+};
 </script></body></html>

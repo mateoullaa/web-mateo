@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asistente de IA para emprender</title>
+<title>Empezá a emprender con IA</title>
 <style>
 @font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
 :root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
@@ -51,6 +51,8 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 .flecha svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 4; } .flecha:active { background: var(--y); color: #000; }
 .flecha.atr { transform: translateX(-280px); } .flecha.ade { transform: translateX(280px); }
 @media (hover: hover) { .flecha:hover { background: var(--y); color: #000; } }
+/* Sheets of the folder scene */
+.demo .hoja { width: 256px; height: 330px; margin-left: -128px; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; } .hoja i { display: block; font: 13px M; margin-top: 8px; } #ficha .linea { margin-bottom: 10px; }
 /* Phones: a narrower beam so its edges stay on screen */
 @media (max-width: 700px) {
   body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
@@ -59,19 +61,20 @@ body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 
 </style></head><body>
 <header class="hero">
   <h1>Empezá a emprender con <em>IA</em></h1>
-  <p id="que">Un asistente que valida tu idea, le pone una fecha límite y te organiza la semana.</p>
+  <p id="que">¿Querés promocionar tu negocio o saber si tu idea va a tener clientes? Este asistente te escribe 3 videos por semana, te dice qué grabar y qué decir.</p>
   <div data-mail></div>
 </header>
 <section class="demo" id="demo" aria-label="Cómo funciona">
   <button class="flecha atr" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button class="flecha ade" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-  <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>quién sos</em></h2><h2>Le pone <em>fecha</em> a tu idea</h2><h2>Te saca <em>lo que sobra</em></h2><h2>Quedan <em>tres tareas</em></h2><h2>Todo en <em>una carpeta</em></h2></div>
+  <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>qué hacés</em></h2><h2>Descarta lo <em>genérico</em></h2><h2>Quedan <em>tres ideas</em></h2><h2>Te escribe <em>los videos</em></h2><h2>Vos solo <em>grabás</em></h2></div>
   <div class="esc capa" id="esc">
     <div class="atras"></div>
-    <div class="hoja capa"><b>prioridades.md</b>Objetivo:<br>Esta semana:<br>Ahora no:</div>
-    <div class="hoja capa"><b>sobre-mi.md</b>Horas por semana: 10<br>Plata que arriesgo: poca<br>Lo que esquivo: <mark>vender</mark></div>
-    <div class="hoja capa"><b>mi-idea.md</b><span class="linea">Cliente: veterinarias</span><span class="linea">Número: 6 con el problema</span><span class="linea"><mark id="corte"></mark></span><span class="linea">Charlas: 0 de 20</span><span class="linea">Prórrogas: una sola</span></div>
-    <div class="tapa capa" id="tapa">asistente-<br>para-emprender</div>
+    <div class="hoja capa" id="ficha"><b>Mi negocio</b><span class="linea">Vendo: un asistente de IA que agenda turnos</span><span class="linea">A quién: dueños de peluquerías</span><span class="linea">Siempre me preguntan: <mark>¿y si se equivoca?</mark></span><span class="linea">Grabo: con el celular</span></div>
+    <div class="hoja capa video"><b>Video 3</b></div>
+    <div class="hoja capa video"><b>Video 2</b></div>
+    <div class="hoja capa video"><b>Video 1</b><span class="linea"><i>Principio</i>"Si atendés el celular mientras cortás el pelo, <mark>estás perdiendo turnos.</mark>"</span><span class="linea"><i>Medio</i>Cómo contar los mensajes que quedaron sin responder.</span><span class="linea"><i>Final</i>"Mandáselo a alguien que atiende solo su local."</span></div>
+    <div class="tapa capa" id="tapa">videos de<br>la semana</div>
   </div>
   <div id="chips"></div>
 </div></section>
@@ -106,47 +109,47 @@ $$('[data-mail]').forEach(el => {
     try { sessionStorage.setItem('mail', mail); } catch {}
     location.href = r.status === 'quarantined' && r.url ? r.url : 'videos.html'; };
 });
-const corte = new Date(); corte.setDate(corte.getDate() + 30);
-$('#corte').textContent = 'Se corta: ' + corte.toLocaleDateString('es-AR', { day: 'numeric', month: 'long' });
-const C = [['Hacer el logo', -80, -130, -8], ['Diseñar la web', 66, -78, 6], ['Hablar con 5 veterinarias', -28, -22, -3, 'LUN'], ['Imprimir tarjetas', 72, 34, 9], ['Mandar 10 mensajes', -60, 88, 4, 'MIÉ'], ['Otro Instagram', 74, 138, -7], ['Pedir una seña', -66, 186, 5, 'VIE']];
-$('#chips').innerHTML = C.map(c => `<div class="chip capa"><span>${c[0]}${c[4] ? `<i>${c[4]}</i>` : '<s></s>'}</span></div>`).join('');
-const demo = $('#demo'), esc = $('#esc'), tapa = $('#tapa'), hojas = $$('.hoja'), lineas = $$('.linea'), tit = [...$('#tit').children];
-const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i, orden: C.slice(0, i).filter(c => c[4]).length }));
-const ABANICO = [[-62, -118, -13], [0, -150, 0], [62, -118, 13]];
+// Seven ideas come out, the generic ones fall, three stay. [text, x, y, tilt, number if it stays]
+const C = [['5 herramientas de IA', -70, -130, -7], ['Un día en mi vida', 72, -84, 5], ['Contá los turnos que perdés', -26, -34, -3, 1], ['Frase motivadora', 74, 24, 5], ['No le pongas IA a todo', -58, 74, 4, 2], ['La IA es el futuro', 74, 122, -4], ['El día que se equivocó', -34, 176, 3, 3]];
+$('#chips').innerHTML = C.map(([t, , , , k]) => `<div class="chip capa"><span>${t}${k ? `<i>${k}</i>` : '<s></s>'}</span></div>`).join('');
+const demo = $('#demo'), mundo = $('#mundo'), esc = $('#esc'), tapa = $('#tapa'), ficha = $('#ficha'), videos = $$('.video'), tit = [...$('#tit').children];
+const lFicha = [...ficha.querySelectorAll('.linea')], lVideo = $$('.video .linea');
+const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i }));
+const ABANICO = [[46, -122, 9, 1.04], [-46, -122, -9, 1.04], [0, -110, 0, 1.12]];  // Video 3, Video 2, Video 1 in front
 let titulo = -1;
 
-// Only transform and opacity change here, so the browser never has to lay the page out again
+// One continuous animation from p = 0 to p = 1. Only transform and opacity change, so the browser never lays the page out again
+const escribe = (ls, p, de, paso) => ls.forEach((l, i) => { const k = tramo(p, de + i * paso, de + .025 + i * paso); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -14}px)`; });
+const hoja = (el, k, [x, y, r, e], alFrente) => { el.style.transform = `translate3d(${x * k}px,${y * k}px,0) rotate(${r * k}deg) scale(${mix(.62, e, k)})`; const z = alFrente ? '7' : '2'; if (el.style.zIndex !== z) el.style.zIndex = z; };
 function pinta(p) {
-  const abre = suave(tramo(p, .05, .16)), cierra = suave(tramo(p, .85, .94)), guarda = suave(tramo(p, .47, .55)), saca = suave(tramo(p, .11, .23)), frente = suave(tramo(p, .26, .34));
-  const abajo = 290 * suave(tramo(p, .49, .57)) * (1 - cierra);
+  const abre = suave(tramo(p, .02, .1)), cierra = suave(tramo(p, .91, .98));
+  const abajo = 290 * suave(tramo(p, .22, .3)) * (1 - suave(tramo(p, .6, .68)));
   esc.style.transform = `translate3d(0,${abajo}px,0)`;
   tapa.style.transform = `perspective(1000px) rotateX(${-78 * abre * (1 - cierra)}deg)`;
-  hojas.forEach((h, i) => {
-    let [x, y, r] = ABANICO[i], e = mix(.7, 1, saca); x *= saca; y *= saca; r *= saca;
-    if (i === 2) { x = mix(x, 0, frente); y = mix(y, -105, frente); r = mix(r, -2, frente); e = mix(e, 1.2, frente); }
-    const z = i === 2 && p > .25 && p < .53 ? '7' : '2'; if (h.style.zIndex !== z) h.style.zIndex = z;
-    h.style.transform = `translate3d(${x * (1 - guarda)}px,${y * (1 - guarda)}px,0) rotate(${r * (1 - guarda)}deg) scale(${mix(e, .7, guarda)})`;
-  });
-  lineas.forEach((l, i) => { const k = tramo(p, .31 + i * .026, .34 + i * .026); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -14}px)`; });
-  chips.forEach(({ el, marca, d: [, x, y, r, dia], i, orden }) => {
-    const sale = suave(tramo(p, .52 + i * .008, .6 + i * .008)); let px = x * sale, py = mix(330, y, sale), pr = r * sale, op = Math.min(1, sale * 2);
-    if (dia) { const k = suave(tramo(p, .74, .8)), v = suave(tramo(p, .84, .9)); px = mix(px, 0, k); py = mix(mix(py, -70 + orden * 84, k), 250, v); pr *= 1 - k; op *= 1 - v; marca.style.transform = `scale(${k})`; }
-    else { marca.style.transform = `scaleX(${tramo(p, .63 + i * .01, .66 + i * .01)})`; const k = tramo(p, .68 + i * .01, .77 + i * .01); py += k * k * 900; pr += k * 50; if (k === 1) op = 0; }
+  hoja(ficha, suave(tramo(p, .05, .14)) * (1 - suave(tramo(p, .21, .27))), [0, -110, -2, 1.12], p > .08 && p < .25);
+  ficha.style.opacity = 1 - tramo(p, .6, .64); escribe(lFicha, p, .12, .018);
+  const sube = suave(tramo(p, .66, .75)) * (1 - suave(tramo(p, .86, .93)));
+  videos.forEach((v, i) => { v.style.opacity = tramo(p, .6, .64); hoja(v, sube, ABANICO[i], i === 2 && p > .69 && p < .9); });
+  escribe(lVideo, p, .75, .025);
+  chips.forEach(({ el, marca, d: [, x, y, r, k], i }) => {
+    const sale = suave(tramo(p, .25 + i * .007, .32 + i * .007)); let px = x * sale, py = mix(330, y, sale), pr = r * sale, op = Math.min(1, sale * 2);
+    if (k) { const junta = suave(tramo(p, .46, .54)), entra = suave(tramo(p, .57, .64)); px = mix(px, 0, junta); py = mix(mix(py, -80 + (k - 1) * 84, junta), 250, entra); pr *= 1 - junta; op *= 1 - entra; marca.style.transform = `scale(${junta})`; }
+    else { marca.style.transform = `scaleX(${tramo(p, .35 + i * .006, .37 + i * .006)})`; const cae = tramo(p, .41 + i * .008, .49 + i * .008); py += cae * cae * 900; pr += cae * 50; if (cae === 1) op = 0; }
     el.style.opacity = op; el.style.transform = `translate3d(${px}px,${py}px,0) rotate(${pr}deg)`;
   });
-  const t = p < .06 ? 0 : p < .26 ? 1 : p < .52 ? 2 : p < .74 ? 3 : p < .87 ? 4 : 5;
+  const t = p < .05 ? 0 : p < .24 ? 1 : p < .43 ? 2 : p < .6 ? 3 : p < .9 ? 4 : 5;
   if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); }
 }
 // Tap right goes forward, tap left goes back, in a loop
-const PARADAS = [0, .245, .46, .627, .82, 1], mundo = $('#mundo');
+const PARADAS = [0, .205, .4, .56, .84, 1];
 let P = 0, anim = 0, n = 0, tocado = false;
 function pone(p) { P = clamp(p); pinta(P); }
-function va(a, ms, luego) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, suave(k))); if (k < 1) anim = requestAnimationFrame(f); else if (luego) luego(); }; anim = requestAnimationFrame(f); }
+function va(a, ms) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, k)); if (k < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
 // The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
 function mueveA(d) {
   tocado = true;
   if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
-  n += d; va(PARADAS[n], Math.max(500, Math.abs(PARADAS[n] - P) * 4200));
+  n += d; va(PARADAS[n], Math.max(700, Math.abs(PARADAS[n] - P) * 7200));
 }
 $$('.flecha').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); mueveA(b.classList.contains('atr') ? -1 : 1); }));
 demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
