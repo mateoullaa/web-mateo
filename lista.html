@@ -1,87 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tus videos, de punta a punta</title>
-<style>
-@font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
-:root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
-* { box-sizing: border-box; } [hidden] { display: none !important; }
-html { background: var(--k); color: var(--w); scrollbar-width: none; }
-body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 180deg at 50% -160px, #ffd40045 0deg, #ffd40030 24deg, #0000 34deg 326deg, #ffd40030 336deg, #ffd40045 360deg) 0 0 / 100% 1000px no-repeat; }
-main { flex: 1; width: 100%; max-width: 660px; margin: auto; padding: 5svh 20px 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
-h1 { font: clamp(32px, 9.2vw, 56px)/1.06 M; letter-spacing: -.02em; text-transform: uppercase; margin: 0; } em { font-style: normal; color: var(--y); }
-p { margin: 0; } .antes { font: 18px M; color: var(--y); } .texto { font-size: clamp(18px, 4.8vw, 21px); line-height: 1.45; }
-form { width: 100%; max-width: 460px; margin: 8px auto 0; }
-input, button { display: block; width: 100%; border-radius: 0; font: inherit; } :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-input { height: 66px; border: 3px solid var(--y); background: #000; color: #fff; font-size: 20px; text-align: center; padding: 0 14px; } input::placeholder { color: #9a9a9a; }
-input:focus, #titulo:focus { outline: 0; } input:focus { background: #1c1c1c; }
-.si { min-height: 70px; border: 0; background: var(--y); color: #000; font: 22px/1.15 M; padding: 12px; cursor: pointer; }
-.no { width: 94%; min-height: 58px; margin: 14px auto 0; border: 3px solid #fff; background: #000; color: #fff; font: clamp(12.5px, 4vw, 18px)/1.2 M; padding: 8px 0; cursor: pointer; } .si, .no { transition: transform .12s, background .12s, color .12s; } .si:active, .no:active { transform: scale(.97); }
-@media (hover: hover) { .si:hover { transform: scale(1.03); background: #fff; } .no:hover { transform: scale(1.03); background: #fff; color: #000; } }
-.como { font: clamp(26px, 7vw, 38px)/1.1 M; text-transform: uppercase; margin: 16px 0 0; } .g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.volver { color: #fff; font-size: 18px; text-underline-offset: 4px; }
-footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 22px; font-size: 14px; } footer p + p { margin-top: 8px; }
-
-/* The service, step by step */
-.g { list-style: none; padding: 0; width: 100%; max-width: 520px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
-.g li { background: #1d1d1d; padding: 14px; min-height: 206px; display: flex; flex-direction: column; } .g h2 { font: 19px/1.1 M; margin: 0; min-height: 42px; } .g h2 b { display: block; color: var(--y); font-size: 15px; margin-bottom: 5px; }
-.v { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7px; margin-top: 12px; } .v svg { display: block; width: 100%; height: auto; }
-.q { background: #383838; padding: 7px 10px; font-size: 14px; line-height: 1.3; align-self: flex-start; } .q.r { background: var(--w); color: #111; align-self: flex-end; }
-.hoja { background: var(--w); color: #111; padding: 10px; font-size: 14px; line-height: 1.35; } .hoja mark { background: var(--y); } .hoja i { display: block; height: 5px; background: #bdbab0; margin-top: 8px; } .hoja i + i { width: 60%; } .hoja b { display: block; font: 12px M; } .hoja i + b { margin-top: 10px; }
-.suma { display: grid; gap: 5px; } .suma span { background: #000; font: 14px/1 M; padding: 9px 10px; } .suma span::before { content: "+ "; color: var(--y); }
-.g .ancho { grid-column: 1 / -1; background: var(--y); color: #000; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; } .ancho h2 { font-size: 36px; text-transform: uppercase; } .ancho h2 b { color: #000; font-size: 18px; } .ancho svg { width: 150px; flex: none; }
-.mini { background: #000; border: 2px solid var(--w); aspect-ratio: 16/9; display: grid; place-content: center; text-align: center; font: 13px/1.05 M; } .mini b { font-size: 36px; color: var(--y); }
-.bajo { font-size: 14px; line-height: 1.3; } .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .redes span { background: #000; display: grid; place-items: center; height: 52px; } .redes svg { width: 28px; height: 28px; fill: #fff; }
-@media (max-width: 380px) { .g .ancho svg { width: 104px; } .g .ancho { padding: 14px; } .g .ancho h2 { font-size: 31px; } .g li { padding: 11px; } }
-/* Phones: a narrower beam so its edges stay on screen, same as index.html */
-@media (max-width: 700px) {
-  body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
-}
-</style></head><body>
-<main id="pregunta">
-  <p class="antes" id="antes" hidden>Una última pregunta</p>
-  <h1>¿Querés subir <em>videos</em> y no sabés qué decir ni cómo editarlos?</h1>
-  <p class="texto">Estoy armando un servicio que hace todo el proceso por vos, de punta a punta.</p>
-  <h2 class="como">Cómo funciona</h2>
-  <ol class="g">
-  <li><h2><b>1</b>Te entrevista</h2><div class="v"><span class="q">¿Qué hacés?</span><span class="q r">Estoy armando un negocio con IA</span><span class="q">¿Qué te pasó esta semana?</span><span class="q r">Cerré mi negocio</span></div></li>
-  <li><h2><b>2</b>Escribe tu guion</h2><div class="v"><div class="hoja"><b>Hook</b><mark>Cerré mi primer negocio antes de cobrar un peso.</mark><i></i><i></i><b>CTA</b><mark>Seguime y mirá cómo sigue.</mark></div><span class="bajo">Con hooks y CTAs según tu contenido y tus analíticas</span></div></li>
-  <li class="ancho"><h2><b>3</b>Grabás</h2><svg viewBox="0,0,150,130" aria-hidden="true"><rect x="39" y="3" width="72" height="124" rx="11" fill="#000"/><rect x="45" y="11" width="60" height="92" fill="#f5f5f0"/><circle cx="75" cy="47" r="14" fill="#000"/><path d="M49 103c0-22 10-34 26-34s26 12 26 34z" fill="#000"/><circle cx="75" cy="115" r="7" fill="#e02020"/><path d="M27 38v-14h14M123 38v-14h-14M27 92v14h14M123 92v14h-14" transform="translate(0 0)" fill="none" stroke="#000" stroke-width="4"/></svg></li>
-  <li><h2><b>4</b>Edita el video</h2><div class="v"><svg viewBox="0,7,140,32" aria-hidden="true"><g fill="#f5f5f0"><path d="M0 8h44v30H0zM62 8h30v30H62zM110 8h30v30h-30z"/></g><g fill="none" stroke="#777" stroke-width="2" stroke-dasharray="4 3"><path d="M47 9h12v28H47zM95 9h12v28H95z"/></g></svg><div class="suma"><span>Subtítulos</span><span>Música</span><span>Animaciones</span></div></div></li>
-  <li><h2><b>5</b>Arma la miniatura</h2><div class="v"><div class="mini"><b>21</b>AGENCIAS</div><span class="bajo">Con título y descripción</span></div></li>
-  <li><h2><b>6</b>Publica en tus redes</h2><div class="v"><div class="redes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm4.700 4.400v7.200L16 12z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.2A3.8 3.8 0 0 0 3.200 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200zM12 6.400a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200zm0 2.200a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800zM18 4.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M2 8.500h4.500V22H2zM4.250 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM9 8.500h4.300v1.900c.7-1.200 2.200-2.200 4.200-2.200 3.700 0 4.800 2.300 4.800 5.900V22h-4.500v-7c0-1.800-.4-3.100-2.100-3.100s-2.200 1.300-2.200 3.100v7H9z"/></svg></span></div></div></li>
-  <li><h2><b>7</b>Te da las analíticas</h2><div class="v"><svg viewBox="0,0,140,70" aria-hidden="true"><path d="M0 48h26v22H0zM38 40h26v30H38zM76 26h26v44H76z" fill="#6b6b6b"/><path d="M114 4h26v66h-26z" fill="#FFD400"/></svg><span class="bajo">Con esa información aprende, y el próximo sale mejor</span></div></li>
-  </ol>
-  <form id="form">
-    <input id="mail" type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email">
-    <button class="si">Sí, sumame a la waitlist</button>
-    <button class="no" id="no" type="button" hidden>No, gracias, dame mi asistente gratis</button>
-  </form>
+<title>Tu asistente va en camino</title>
+<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
+<style>main { padding: clamp(60px, 9vw, 110px) 0; } .cab p { margin: 20px auto 44px; max-width: 28em; } h1 { font-size: clamp(38px, 6vw, 72px); } .t h2 { font-size: clamp(30px, 4vw, 48px); }</style></head><body>
+<header class="nav"></header>
+<main class="w">
+  <div class="cab c"><h1>Tu asistente está <em>en tu mail</em></h1><p class="g s">Si no lo ves en unos minutos, buscalo en spam.</p></div>
+  <div class="t a"><h2>¿Preferís que el mes te lo haga yo?</h2><p class="g">Me pasás un video que ya publicaste y te devuelvo 8 shorts y 4 carruseles de tu app. Los ves terminados antes de pagar.</p><a class="b" href="videos">Ver cómo funciona</a></div>
 </main>
-<main id="listo" hidden>
-  <h1 id="titulo" tabindex="-1"></h1>
-  <p class="texto" id="detalle"></p>
-  <p><a class="volver" href="./">Volver al inicio</a></p>
-</main>
-<footer><p>Si te sumás a la lista, uso tu mail para avisarte sobre este servicio. Podés darte de baja cuando quieras.</p><p>© Mateo Ulla, 2026</p></footer>
-<script>
-// Two ways in: right after asking for the freebie (the email is already known), or straight from a link
-const $ = id => document.getElementById(id);
-let mail = ''; try { mail = sessionStorage.getItem('mail') || ''; } catch {}
-if (mail) { $('antes').hidden = $('no').hidden = false; $('mail').value = mail; $('mail').hidden = true; }
-
-// Kit form "Lista de espera"
-const LISTA = '10364477';
-async function termina(si) {
-  if (si && LISTA) {
-    const d = new FormData(); d.append('email_address', $('mail').value);
-    let r = {}; try { r = await (await fetch(`https://app.kit.com/forms/${LISTA}/subscriptions`, { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
-    if (r.status === 'quarantined' && r.url) { location.href = r.url; return; }  // Kit's check page, see index.html
-  }
-  try { sessionStorage.removeItem('mail'); } catch {}
-  $('titulo').innerHTML = si ? 'Ya estás en <em>la lista</em>' : 'Tu asistente está <em>en tu mail</em>';
-  $('detalle').textContent = (si ? 'Te escribo cuando el servicio esté listo. ' : '') + (mail ? (si ? 'Tu asistente ya está en tu mail. ' : '') + 'Si no lo ves, buscalo en spam.' : '');
-  $('pregunta').hidden = true; $('listo').hidden = false; $('titulo').focus();
-}
-$('form').onsubmit = e => { e.preventDefault(); termina(true); };
-$('no').onclick = () => termina(false);
-</script></body></html>
+<footer></footer>
+<script src="sitio.js"></script><script>try { sessionStorage.removeItem('mail'); } catch {}</script></body></html>

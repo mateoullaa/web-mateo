@@ -1,76 +1,34 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Que editar no te frene para publicar</title>
+<title>Un mes de contenido para tu app</title><meta name="description" content="Me pasás un video que ya publicaste y te devuelvo 8 shorts y 4 carruseles de tu app. Los ves terminados antes de pagar.">
+<meta property="og:title" content="Un mes de contenido para tu app"><meta property="og:description" content="Me pasás un video que ya publicaste y te devuelvo 8 shorts y 4 carruseles de tu app. Los ves terminados antes de pagar."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og-videos.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
-@font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
-:root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
-* { box-sizing: border-box; } [hidden] { display: none !important; }
-html { background: var(--k); color: var(--w); scrollbar-width: none; }
-body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 180deg at 50% -160px, #ffd40045 0deg, #ffd40030 24deg, #0000 34deg 326deg, #ffd40030 336deg, #ffd40045 360deg) 0 0 / 100% 1000px no-repeat; }
-main { flex: 1; width: 100%; max-width: 660px; margin: auto; padding: 8svh 20px 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
-h1 { font: clamp(32px, 9.2vw, 56px)/1.06 M; letter-spacing: -.02em; text-transform: uppercase; margin: 0; } em { font-style: normal; color: var(--y); }
-p { margin: 0; } .antes { font: 18px M; color: var(--y); } .texto { font-size: clamp(18px, 4.8vw, 21px); line-height: 1.45; }
-form { width: 100%; max-width: 460px; margin: 8px auto 0; }
-input, button { display: block; width: 100%; border-radius: 0; font: inherit; } :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-input { height: 66px; border: 3px solid var(--y); background: #000; color: #fff; font-size: 20px; text-align: center; padding: 0 14px; } input::placeholder { color: #9a9a9a; }
-input:focus, #titulo:focus { outline: 0; } input:focus { background: #1c1c1c; }
-.si { min-height: 70px; border: 0; background: var(--y); color: #000; font: 22px/1.15 M; padding: 12px; cursor: pointer; }
-.no { min-height: 56px; margin-top: 12px; border: 0; background: none; color: #cfcfcf; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.volver { color: #fff; font-size: 18px; text-underline-offset: 4px; }
-footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 22px; font-size: 14px; } footer p + p { margin-top: 8px; }
-
-/* Offer */
-main { max-width: 760px; justify-content: flex-start; padding-top: 6svh; gap: 28px; } section { display: flex; flex-direction: column; gap: 24px; } h2.t { font: clamp(28px, 7.6vw, 44px)/1.08 M; letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
-/* Before and after, each with its own player */
-.par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .par > div { min-width: 0; } .par h3 { font: 24px/1.15 M; margin: 0 0 10px; } .par .des h3 { color: var(--y); }
-.vid { position: relative; background: #000; aspect-ratio: 9/16; overflow: hidden; } .des .vid { outline: 4px solid var(--y); } .vid video { width: 100%; height: 100%; object-fit: cover; display: block; } .vid video:fullscreen { object-fit: contain; background: #000; }
-.vid button, .ctl button { border: 0; padding: 0; cursor: pointer; color: #fff; background: none; display: grid; place-items: center; } .vid svg, .ctl svg { width: 24px; height: 24px; fill: currentColor; display: block; }
-.vid .play { position: absolute; inset: 0; width: 100%; } .play span { width: 68px; height: 68px; border-radius: 50%; background: var(--y); color: #000; display: grid; place-items: center; } .play svg { width: 28px; height: 28px; margin-left: 5px; } .sonando .play span { opacity: 0; }
-.vid .amp { position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; background: #000a; }
-.ctl { background: #1d1d1d; padding: 6px 8px 8px; margin-top: 4px; } .ctl div { display: grid; grid-template-columns: repeat(3, 1fr); } .ctl button { height: 44px; font: 15px M; } .ctl button:hover, .vid .amp:hover { color: var(--y); } .ctl small { display: block; font-size: 13px; color: #cfcfcf; font-variant-numeric: tabular-nums; }
-.ctl input { appearance: none; -webkit-appearance: none; height: 26px; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; --p: 0%; } .ctl input:focus { background: none; }
-.ctl input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--y) var(--p), #555 var(--p)); } .ctl input::-moz-range-track { height: 6px; background: linear-gradient(90deg, var(--y) var(--p), #555 var(--p)); }
-.ctl input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--y); } .ctl input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--y); }
-.oferta { border: 3px solid var(--y); background: #000; padding: 30px 18px; gap: 16px; align-items: center; } .oferta .precio { font: clamp(54px, 17vw, 92px)/1 M; color: var(--y); letter-spacing: -.03em; } .oferta .que { font: clamp(22px, 6vw, 30px)/1.1 M; }
-.cta { display: grid; place-items: center; width: 100%; max-width: 460px; min-height: 78px; margin: 6px 0; background: var(--y); color: #000; border: 4px solid #fff; font: 23px/1.15 M; text-decoration: none; padding: 10px; transition: transform .12s, background .12s, color .12s; } .cta:active { transform: scale(.97); }
-@media (hover: hover) { .cta:hover { transform: scale(1.04); background: #000; color: var(--y); } }
-.pasos { list-style: none; padding: 0; margin: 8px auto 0; width: 100%; max-width: 460px; text-align: left; display: grid; gap: 18px; font-size: 17px; line-height: 1.4; } .pasos li { display: grid; grid-template-columns: 40px 1fr; } .pasos li > b { font: 30px/1 M; color: var(--y); } .pasos li { align-items: start; } .pasos strong { display: block; font: 19px/1.2 M; margin: 4px 0 3px; }
-/* Phones: a narrower beam so its edges stay on screen, same as index.html */
-@media (max-width: 700px) {
-  body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
-}
+.cab { padding: clamp(56px, 8vw, 100px) 0 clamp(40px, 5vw, 60px); } .cab h1 { font-size: clamp(42px, 6.8vw, 86px); max-width: 11em; margin: auto; } .cab .g { margin: 20px auto 32px; max-width: 30em; }
+.mes { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.6vw, 18px); width: 100%; } .mes img { width: 100%; height: auto; border-radius: clamp(12px, 2vw, 24px); } .rot { font-size: 16px; color: var(--soft); border: 2px solid var(--line); border-radius: 99px; padding: 5px 18px; }
+.demo { align-items: center; } .demo .rep { max-width: 300px; }
+.lleva { display: grid; gap: 14px; list-style: none; } .lleva li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: baseline; font-size: 20px; line-height: 1.35; } .lleva b { font-size: 40px; letter-spacing: -.04em; line-height: 1; color: var(--accent); min-width: 1.1em; }
+.precio { font-size: clamp(64px, 10vw, 124px); font-weight: 700; letter-spacing: -.055em; line-height: .95; }
+.pasos { list-style: none; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); width: 100%; } .pasos li { background: var(--tile); border-radius: 28px; padding: 28px; display: grid; gap: 8px; align-content: start; } .pasos i { font-style: normal; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--accent); } .pasos b { font-size: 21px; letter-spacing: -.02em; line-height: 1.2; } .pasos span { color: var(--soft); font-size: 17px; }
+.preg { max-width: 760px; margin: 30px auto 0; } .preg details { border-bottom: 1px solid var(--line); } .preg summary { list-style: none; cursor: pointer; padding: 22px 0; font-size: 21px; font-weight: 650; letter-spacing: -.02em; display: flex; justify-content: space-between; gap: 20px; } .preg summary::-webkit-details-marker { display: none; } .preg summary::after { content: "+"; color: var(--accent); } .preg [open] summary::after { content: "–"; } .preg p { padding-bottom: 24px; color: var(--soft); }
+@media (max-width: 700px) { .mes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; } .mes img { width: 58vw; flex: none; scroll-snap-align: start; } }
+.lista-mes { justify-content: center; gap: 26px; } @media (min-width: 861px) { .lista-mes .lleva { gap: 26px; } .lista-mes .lleva li { font-size: 25px; } .lista-mes .lleva b { font-size: 64px; } }
 </style></head><body>
+<header class="nav"></header>
 <main>
-  <h1>Que editar no te <em>frene</em> para publicar</h1>
-  <p class="texto">Te devuelvo tu video listo para subir: con cortes, subtítulos, música y animaciones que muestran lo que decís.</p>
-  <div class="par">
-    <div><h3>Antes</h3><div class="rep" data-d="80.5"><div class="vid"><video src="antes.mp4" poster="antes.jpg" preload="metadata" playsinline></video><button class="play" type="button" aria-label="Reproducir o pausar: antes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></span></button><button class="amp" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
-      <div class="ctl"><input type="range" min="0" max="80.5" step="0.1" value="0" aria-label="Avance del video"><small></small><div><button type="button" data-s="-10" aria-label="Atrás 10 segundos">-10 s</button><button type="button" class="pp" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></button><button type="button" data-s="10" aria-label="Adelante 10 segundos">+10 s</button></div></div></div></div>
-    <div class="des"><h3>Después</h3><div class="rep" data-d="51.7"><div class="vid"><video src="despues.mp4" poster="despues.jpg" preload="metadata" playsinline></video><button class="play" type="button" aria-label="Reproducir o pausar: después"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></span></button><button class="amp" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
-      <div class="ctl"><input type="range" min="0" max="51.7" step="0.1" value="0" aria-label="Avance del video"><small></small><div><button type="button" data-s="-10" aria-label="Atrás 10 segundos">-10 s</button><button type="button" class="pp" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></button><button type="button" data-s="10" aria-label="Adelante 10 segundos">+10 s</button></div></div></div></div>
+  <div class="cab w c"><h1>Un <em>mes de contenido</em> para tu app</h1><p class="g s">Me pasás un video que ya publicaste, o grabás una hora. Te devuelvo todo con tu marca, listo para subir.</p><a class="b" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Quiero mi mes</a></div>
+  <div class="w f d">
+    <div class="t x demo"><p class="rot">Ejemplo con una app inventada</p><h2 class="c">Así se ve un mes</h2>
+      <div class="mes"><img src="demo/turnos-de-noche.jpg" width="420" height="747" loading="lazy" alt="Portada: Tu peluquería pierde turnos a la noche"><img src="demo/mientras-dormias.jpg" width="420" height="747" loading="lazy" alt="Portada: 3 turnos mientras dormías"><img src="demo/no-llego.jpg" width="420" height="747" loading="lazy" alt="Portada: ¿Y si no viene?"><img src="demo/celular-y-tijera.jpg" width="420" height="747" loading="lazy" alt="Portada: Dejá el celular mientras cortás"><img src="demo/se-equivoca.jpg" width="420" height="747" loading="lazy" alt="Portada: ¿Y si se equivoca?"><img src="demo/un-minuto.jpg" width="420" height="747" loading="lazy" alt="Portada: Un turno en un minuto"><img src="demo/para-quien.jpg" width="420" height="747" loading="lazy" alt="Portada: No es para todas"><img src="demo/novedad-recordatorios.jpg" width="420" height="747" loading="lazy" alt="Portada: Nuevo: avisa antes del turno"></div></div>
+    <div class="t demo"><h3 class="c">Un short</h3><div class="rep" data-v="demo/short" data-d="14.3" data-t="short de ejemplo"></div></div>
+    <div class="t lista-mes"><h3>Lo que te llevás</h3><ul class="lleva"><li><b>8</b><span>shorts editados, con tu app en pantalla</span></li><li><b>4</b><span>carruseles</span></li><li><b>12</b><span>portadas y textos para publicar</span></li></ul><p class="s">Si preferís grabar, también te escribo qué decir. Y si no querés mostrar la cara, alcanza con tu pantalla y tu voz.</p></div>
+    <div class="t x"><h3>Un carrusel</h3><div class="tira" tabindex="0" aria-label="Un carrusel de ejemplo, placa por placa"><img src="demo/car-1.jpg" width="540" height="675" loading="lazy" alt="Placa 1 de 7"><img src="demo/car-2.jpg" width="540" height="675" loading="lazy" alt="Placa 2 de 7"><img src="demo/car-3.jpg" width="540" height="675" loading="lazy" alt="Placa 3 de 7"><img src="demo/car-4.jpg" width="540" height="675" loading="lazy" alt="Placa 4 de 7"><img src="demo/car-5.jpg" width="540" height="675" loading="lazy" alt="Placa 5 de 7"><img src="demo/car-6.jpg" width="540" height="675" loading="lazy" alt="Placa 6 de 7"><img src="demo/car-7.jpg" width="540" height="675" loading="lazy" alt="Placa 7 de 7"></div></div>
+    <div class="t a x"><h2>Lo ves terminado antes de pagar</h2><p class="g">Lo que no subirías, lo rehago. Si sigue sin convencerte, no pagás nada.</p></div>
+    <div class="t x c" style="align-items:center"><p class="g s">Para los primeros 5 clientes</p><p class="precio">USD 120</p><p class="g">Un mes. Sin suscripción.</p><a class="b" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Quiero mi mes</a><p class="s">Tomo un cliente por vez.</p></div>
   </div>
-  <section class="oferta">
-    <p class="que">3 shorts editados</p>
-    <p class="precio">USD 30</p>
-    <p class="texto">Precio para los primeros 10 clientes</p>
-    <a class="cta" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Quiero mis 3 shorts</a>
-    <ol class="pasos"><li><b>1</b><span><strong>Me mandás los videos</strong>Por Instagram, tal como salieron de la grabación.</span></li><li><b>2</b><span><strong>Los reviso con vos</strong>Te digo si están aprobados o si es necesario regrabar algo.</span></li><li><b>3</b><span><strong>Realizás el pago</strong></span></li><li><b>4</b><span><strong>Los publicás</strong>Te entrego los 3 shorts terminados.</span></li></ol>
-  </section>
+  <section class="w"><h2 class="c" style="margin-bottom:34px">Cómo es</h2><ol class="pasos"><li><i>1</i><b>Me escribís</b><span>Me pasás el link de tu app y un video tuyo.</span></li><li><i>2</i><b>Armo tu mes</b><span>Con tus colores, tu logo y tu app de verdad.</span></li><li><i>3</i><b>Lo revisás</b><span>Tenés 7 días y una ronda de cambios.</span></li><li><i>4</i><b>Pagás</b><span>Te mando los archivos finales, sin marca de agua.</span></li></ol>
+  <div class="preg"><details><summary>¿Para quién es?</summary><p>Para el que tiene una app o un software funcionando y algo para mostrar. Si estás por lanzar, armamos el mes alrededor del lanzamiento.</p></details><details><summary>¿Lo publicás vos?</summary><p>No, todavía. Te llega cada pieza con su portada y su texto, y la subís cuando quieras.</p></details><details><summary>¿Cuántas vistas voy a tener?</summary><p>No te lo puedo prometer. Te prometo el mes hecho, y que no pagás si no lo subirías.</p></details><details><summary>¿Qué hacés con mis videos?</summary><p>Los uso para tu mes y los borro 14 días después de entregarte todo.</p></details></div></section>
+  <section class="w c" style="padding-top:0"><h2>¿Preferís hacerlo vos?</h2><p class="g s" style="margin:16px auto 28px">El asistente te arma el plan, gratis.</p><a class="b n" href="asistente">Quiero el asistente</a></section>
 </main>
-<footer><p>Música del video: Airport Lounge, de Kevin MacLeod (incompetech.com), con licencia <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p><p>© Mateo Ulla, 2026</p></footer>
-<script>
-// Players: a progress bar, 10 seconds back or forward, full screen. One video sounds at a time
-const reps = [...document.querySelectorAll('.rep')], mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-const VA = 'M4 2l18 10L4 22z', PARA = 'M5 3h5v18H5zM14 3h5v18h-5z';
-reps.forEach(r => {
-  const v = r.querySelector('video'), barra = r.querySelector('input'), hora = r.querySelector('small'), total = +r.dataset.d;
-  const pinta = () => { const t = Math.min(v.currentTime, total); barra.value = t; barra.style.setProperty('--p', t / total * 100 + '%'); hora.textContent = mmss(t) + ' / ' + mmss(total); };
-  const estado = () => { r.classList.toggle('sonando', !v.paused); r.querySelector('.pp path').setAttribute('d', v.paused ? VA : PARA); };
-  const toca = () => { if (v.paused) { reps.forEach(o => o !== r && o.querySelector('video').pause()); v.play(); } else v.pause(); };
-  r.querySelector('.play').onclick = r.querySelector('.pp').onclick = toca;
-  barra.oninput = () => { v.currentTime = +barra.value; pinta(); };
-  r.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { v.currentTime = Math.max(0, Math.min(total - .1, v.currentTime + +b.dataset.s)); pinta(); });
-  r.querySelector('.amp').onclick = () => v.requestFullscreen ? v.requestFullscreen() : v.webkitEnterFullscreen && v.webkitEnterFullscreen();  // iPhone only has the second one
-  v.ontimeupdate = v.onseeked = pinta; v.onplay = v.onpause = v.onended = estado; pinta();
-});
-</script></body></html>
+<footer><p id="cred">Música del ejemplo: Lobby Time, de Kevin MacLeod (incompetech.com), con licencia <a href="https://creativecommons.org/licenses/by/4.0/" style="text-decoration:underline">CC BY 4.0</a>.</p></footer>
+<script src="sitio.js"></script></body></html>

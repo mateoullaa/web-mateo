@@ -1,169 +1,35 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Empezá a emprender con IA</title>
+<title>Mateo Ulla: emprender con IA</title><meta name="description" content="Los prompts, las herramientas y los sistemas con IA que uso para armar mi negocio, listos para copiar.">
+<meta property="og:title" content="Mateo Ulla: emprender con IA"><meta property="og:description" content="Los prompts, las herramientas y los sistemas con IA que uso para armar mi negocio, listos para copiar."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
-@font-face { font-family: M; src: url(Montserrat-ExtraBold.woff2) format("woff2"); font-display: swap; }
-:root { --y: #FFD400; --k: #0d0d0d; --w: #f5f5f0; }
-* { box-sizing: border-box; }
-html { background: var(--k); color: var(--w); scrollbar-width: none; }
-body { margin: 0; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; overflow-x: clip; text-align: center; }
-h1, h2 { font-family: M, sans-serif; margin: 0; line-height: 1.04; letter-spacing: -.02em; text-transform: uppercase; } em { font-style: normal; color: var(--y); }
-input, button { font: inherit; border-radius: 0; } :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-/* The email form: the one thing the page asks for */
-.mail { width: 100%; max-width: 460px; margin: auto; }
-.mail input { display: block; width: 100%; height: 66px; border: 3px solid var(--y); background: #000; color: #fff; font-size: 20px; text-align: center; padding: 0 14px; } .mail input::placeholder { color: #9a9a9a; }
-.mail button { display: block; width: 100%; height: 70px; border: 0; background: var(--y); color: #000; font: 25px M; text-transform: uppercase; cursor: pointer; transition: transform .12s; } .mail button:hover { transform: scale(1.02); } .mail button:active { transform: scale(.97); }
-.mail input:focus { outline: 0; border-color: #fff; } .mail button:focus-visible { outline: 3px solid #000; outline-offset: -8px; }
-.mail p { font-size: 20px; margin: 16px 0 0; } .mail .ok { background: var(--y); color: #000; font: 20px M; padding: 40px 14px; }
-
-.hero { min-height: 82svh; padding: 9svh 20px 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px; background: var(--k); }
-.hero h1 { font-size: clamp(43px, 13vw, 84px); max-width: 14.5em; } .hero > p { margin: 0; font-size: clamp(19px, 5vw, 23px); line-height: 1.4; max-width: 25em; }
-.demo { position: relative; height: 680px; overflow: hidden; contain: strict; background: linear-gradient(var(--k), #2e2708 60%, #000); cursor: pointer; }
-.capa { will-change: transform, opacity; }
-.tit { position: absolute; inset: 22px 18px auto; } .tit > * { position: absolute; inset: 0 0 auto; font-size: clamp(32px, 9.6vw, 56px); opacity: 0; transition: opacity .22s, transform .3s; transform: translateY(22px); } .tit > .on { opacity: 1; transform: none; } .tit > .ya { transform: translateY(-22px); }
-.esc { position: absolute; left: 50%; top: 56%; width: 320px; height: 230px; margin: -115px 0 0 -160px; }
-.atras, .tapa { position: absolute; inset: 0; background: #d9b400; border-radius: 4px 12px 12px 12px; } .atras::before { content: ""; position: absolute; left: 0; top: -24px; width: 128px; height: 30px; background: #d9b400; border-radius: 10px 16px 0 0; }
-.tapa { background: var(--y); z-index: 4; transform-origin: bottom; color: #000; padding: 18px 20px; font: 22px/1.05 M; text-align: left; border-top: 2px solid #a88b00; }
-.hoja { position: absolute; left: 50%; top: 14px; width: 236px; height: 290px; margin-left: -118px; transform-origin: top; background: var(--w); color: #111; padding: 16px; z-index: 2; border: 1px solid #9c998b; font: 14px/1.6 Consolas, monospace; text-align: left; } .hoja b { font: 15px M; display: block; border-bottom: 3px solid #000; padding-bottom: 7px; margin-bottom: 9px; } .hoja mark { background: var(--y); } .linea { display: block; }
-.chip { position: absolute; left: 50%; top: 50%; z-index: 6; opacity: 0; } .chip > span { display: block; position: relative; translate: -50% -50%; background: #fff; color: #000; font: 16px/1.1 M; padding: 14px 16px; white-space: nowrap; }
-.chip s { position: absolute; left: 6px; right: 6px; top: 46%; height: 5px; background: #e02020; transform-origin: left; transform: scaleX(0); } .chip i { position: absolute; left: -12px; top: -15px; font-style: normal; font-size: 13px; background: #000; color: var(--y); border: 2px solid var(--y); padding: 4px 7px; transform: scale(0); }
-
-
-.yo { background: #000; color: #fff; padding: 80px 22px 90px; position: relative; } .yo > * { max-width: 560px; margin-left: auto; margin-right: auto; }
-.foto { position: relative; width: min(78vw, 360px); } .foto img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; } .foto b { position: absolute; left: 50%; bottom: -20px; background: var(--y); color: #000; font: 32px/1 M; padding: 10px 16px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
-.yo h2 { font-size: clamp(29px, 8.2vw, 48px); margin-top: 64px; } .yo p { font-size: 18.5px; margin-top: 18px; margin-bottom: 0; }
-.meta { border: 3px solid var(--y); margin-top: 38px; padding: 24px 12px; font-size: 18px; line-height: 1.35; } .meta b { display: block; font: clamp(46px, 14vw, 76px)/1.05 M; color: var(--y); letter-spacing: -.03em; }
-.redes { display: grid; gap: 12px; margin-top: 40px; } .redes a { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; color: #fff; text-decoration: none; border: 3px solid #fff; padding: 15px 18px; font: 19px M; } .redes a:hover { background: var(--y); border-color: var(--y); color: #000; } .redes svg { width: 34px; height: 34px; fill: currentColor; display: block; }
-.yo .mail { margin-top: 64px; }
-footer { background: #000; color: #a9a9a9; border-top: 1px solid #333; padding: 26px 22px 34px; font-size: 14px; } footer p { margin: 0 auto 8px; max-width: 34em; }
-
-/* Background: a still pattern, nothing to compute while scrolling */
-body { background: linear-gradient(#0000, var(--k) 1000px), conic-gradient(from 180deg at 50% -160px, #ffd40045 0deg, #ffd40030 24deg, #0000 34deg 326deg, #ffd40030 336deg, #ffd40045 360deg) 0 0 / 100% 1000px no-repeat; }
-.hero, .demo, .yo, footer { position: relative; z-index: 1; }
-.hero, .demo, .yo { background: none; }
-.c { position: absolute; left: 0; top: 0; width: 34px; height: 34px; opacity: 0; will-change: transform, opacity; background: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width=%2234%22 height=%2234%22%3E%3Cpath fill=%22%23d9b400%22 d=%22M0 12h11v4h15v18H0z%22%2F%3E%3Cpath fill=%22%23f5f5f0%22 d=%22M4 4h18v22H4z%22%2F%3E%3Cpath fill=%22%23FFD400%22 d=%22M0 34h26l6-12H6z%22%2F%3E%3C%2Fsvg%3E"); }
-.demo { border-bottom: 3px solid var(--w); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
-#mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; }
-.meta { background: #000; } footer p { max-width: none; }
-/* Arrows: back and forward, beside the folder; on phones, in the free strip under the title, around the step dots */
-.flecha { position: absolute; z-index: 5; top: 56%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border: 3px solid var(--y); border-radius: 50%; background: #000; color: var(--y); cursor: pointer; touch-action: manipulation; }
-.flecha svg { display: block; width: 26px; height: 26px; margin: auto; fill: none; stroke: currentColor; stroke-width: 4; } .flecha:active { background: var(--y); color: #000; }
-.flecha.atr { transform: translateX(-280px); } .flecha.ade { transform: translateX(280px); }
-.pasos { display: none; }
-@media (hover: hover) { .flecha:hover { background: var(--y); color: #000; } }
-/* Sheets of the folder scene */
-.demo .hoja { width: 256px; height: 330px; margin-left: -128px; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; } .hoja i { display: block; font: 13px M; margin-top: 8px; } #ficha .linea { margin-bottom: 10px; }
-/* Phones: a narrower beam so its edges stay on screen */
-@media (max-width: 700px) {
-  body { background: linear-gradient(#0000, var(--k) 820px), conic-gradient(from 180deg at 50% -160px, #ffd40058 0deg, #ffd4003c 8deg, #0000 14deg 346deg, #ffd4003c 352deg, #ffd40058 360deg) 0 0 / 100% 820px no-repeat; }
-  .flecha { top: calc(134px * var(--e, 1)); width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: var(--y); color: #000; } .flecha:active { background: #fff; } .flecha svg { width: 22px; height: 22px; }
-  .flecha.atr { transform: translateX(-88px); } .flecha.ade { transform: translateX(88px); }
-  .tit > * { font-size: clamp(32px, 9.6vw, 42px); }
-  .esc { margin-top: -91px; } .chip { top: calc(50% + 24px); }  /* the scene goes 24px down to leave the strip free */
-  .pasos { position: absolute; z-index: 5; top: calc(134px * var(--e, 1)); left: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; pointer-events: none; } .pasos i { width: 8px; height: 8px; border-radius: 50%; background: #6b6b66; } .pasos .on { background: var(--y); transform: scale(1.35); }
-}
+.hero { padding: clamp(70px, 12vw, 150px) 0 clamp(50px, 7vw, 90px); } .hero p { max-width: 30em; margin: 24px auto 34px; } .dos { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.trabas { display: flex; flex-wrap: wrap; gap: 10px; } .trabas a { text-decoration: none; border: 2px solid var(--line); border-radius: 99px; padding: 10px 20px; font-size: 17px; } .trabas a:hover { border-color: var(--accent); color: var(--accent); }
+.nums { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 34px; justify-content: start; } .nums b { display: block; font-size: clamp(52px, 7vw, 84px); line-height: 1; letter-spacing: -.05em; color: var(--accent); }
+.yo-f { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); } .meta b { font-size: clamp(40px, 5vw, 62px); letter-spacing: -.04em; line-height: 1.1; display: block; color: var(--accent); }
+.cont { display: grid; gap: 14px; justify-items: center; } .cont p { margin-bottom: 12px; }
 </style></head><body>
-<header class="hero">
-  <h1>Empezá a emprender con <em>IA</em></h1>
-  <p id="que">¿Querés promocionar tu negocio o saber si tu idea va a tener clientes? Este asistente te escribe 3 videos por semana, te dice qué grabar y qué decir.</p>
-  <div data-mail></div>
-</header>
-<section class="demo" id="demo" aria-label="Cómo funciona">
-  <button class="flecha atr" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-  <button class="flecha ade" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-  <div class="pasos" id="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>qué hacés</em></h2><h2>Descarta lo <em>genérico</em></h2><h2>Quedan <em>tres ideas</em></h2><h2>Te escribe <em>los videos</em></h2><h2>Vos solo <em>grabás</em></h2></div>
-  <div class="esc capa" id="esc">
-    <div class="atras"></div>
-    <div class="hoja capa" id="ficha"><b>Mi negocio</b><span class="linea">Vendo: un asistente de IA que agenda turnos</span><span class="linea">A quién: dueños de peluquerías</span><span class="linea">Siempre me preguntan: <mark>¿y si se equivoca?</mark></span><span class="linea">Grabo: con el celular</span></div>
-    <div class="hoja capa video"><b>Video 3</b></div>
-    <div class="hoja capa video"><b>Video 2</b></div>
-    <div class="hoja capa video"><b>Video 1</b><span class="linea"><i>Principio</i>"Si atendés el celular mientras cortás el pelo, <mark>estás perdiendo turnos.</mark>"</span><span class="linea"><i>Medio</i>Cómo contar los mensajes que quedaron sin responder.</span><span class="linea"><i>Final</i>"Mandáselo a alguien que atiende solo su local."</span></div>
-    <div class="tapa capa" id="tapa">videos de<br>la semana</div>
+<header class="nav"></header>
+<main>
+  <div class="hero w c">
+    <h1>Empezá a emprender con <em>IA</em></h1>
+    <p class="g s">Los prompts, las herramientas y los sistemas que uso para armar mi negocio, listos para copiar.</p>
+    <div class="dos"><a class="b" href="asistente">Quiero el asistente gratis</a><a class="b n" href="recursos">Ver los recursos</a></div>
   </div>
-  <div id="chips"></div>
-</div></section>
-
-<section class="yo">
-  <div class="foto"><img src="foto.jpg" alt="Mateo Ulla"><b>Mateo Ulla</b></div>
-  <h2 id="titular">Estoy armando mi primer negocio. <em>Mirá cómo.</em></h2>
-  <p>Tengo 19 años y soy de Córdoba, Argentina. Programo desde los 14: arranqué solo, con cursos de Python, y después hice la tecnicatura en programación. En marzo empiezo Ingeniería en Sistemas.</p>
-  <p>Me gusta encontrar las tareas que le comen el tiempo a la gente y automatizarlas. En mi pasantía en ciberseguridad armé un sistema con IA que hacía la primera revisión de las alertas: de siete minutos a mano pasó a segundos.</p>
-  <p>También me tocó vender. Dirigí el equipo de patrocinios de un torneo intercolegial y cerré 33 acuerdos.</p>
-  <p>Ahora quiero juntar las dos cosas en un negocio mío. Cada semana cuento en un video cómo va.</p>
-  <div class="meta">Mi meta<b>USD 1.500</b>en un mes, antes del 1 de marzo</div>
-  <div class="redes">
-    <a href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener" aria-label="Instagram, @mateoullaaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.2A3.8 3.8 0 0 0 3.200 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200zM12 6.400a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200zm0 2.200a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800zM18 4.700a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600z"/></svg><span>@mateoullaaa</span></a>
-    <a href="https://www.tiktok.com/@mateoullaaa" target="_blank" rel="noopener" aria-label="TikTok, @mateoullaaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg><span>@mateoullaaa</span></a>
-    <a href="https://www.youtube.com/@mateoullaa" target="_blank" rel="noopener" aria-label="YouTube, @mateoullaa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm4.700 4.400v7.200L16 12z"/></svg><span>@mateoullaa</span></a>
+  <div class="w f d">
+    <a class="t a x" href="videos" style="text-decoration:none"><h2>Un mes de contenido para tu app</h2><p class="g">Me pasás un video que ya publicaste y te devuelvo 8 shorts y 4 carruseles, con tu marca y listos para subir.</p><span class="b">Ver cómo funciona</span></a>
+    <div class="t"><h3>¿Qué te está trabando?</h3><p class="s">Elegí y andá directo a lo que lo resuelve.</p><div class="trabas"><a href="recursos#idea">No sé si mi idea sirve</a><a href="recursos#clientes">No consigo clientes</a><a href="recursos#ia">La IA me responde genérico</a><a href="recursos#tiempo">Repito tareas a mano</a><a href="recursos#videos">No sé qué publicar</a></div></div>
+    <div class="t"><h3>Grabo un domingo. Publico toda la semana.</h3><p class="s">Lo que salió de 24 minutos de grabación en mi segunda semana:</p><div class="nums"><div><b>1</b>video largo</div><div><b>6</b>shorts</div><div><b>2</b>carruseles</div></div><a class="b n" href="sistemas">Ver los sistemas</a></div>
   </div>
-  <div data-mail></div>
-</section>
-<footer><p>Uso tu mail solamente para enviarte mi asistente y sumarte a mi newsletter semanal. Podés darte de baja cuando quieras.</p><p>© Mateo Ulla, 2026</p></footer>
-<script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const clamp = v => Math.min(1, Math.max(0, v)), tramo = (p, a, b) => clamp((p - a) / (b - a)), suave = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
-$$('[data-mail]').forEach(el => {
-  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button>Lo quiero</button></form><p>100% gratis</p>';
-  el.firstChild.onsubmit = async e => { e.preventDefault();
-    // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
-    // so the answer is read and, if so, the person goes there instead of lista.html
-    const mail = el.querySelector('input').value, d = new FormData(); d.append('email_address', mail);
-    el.querySelector('button').disabled = true;
-    let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
-    try { sessionStorage.setItem('mail', mail); } catch {}
-    location.href = r.status === 'quarantined' && r.url ? r.url : 'lista'; };
-});
-// Seven ideas come out, the generic ones fall, three stay. [text, x, y, tilt, number if it stays]
-const C = [['5 herramientas de IA', -70, -130, -7], ['Un día en mi vida', 72, -84, 5], ['Contá los turnos que perdés', -26, -34, -3, 1], ['Frase motivadora', 74, 24, 5], ['No le pongas IA a todo', -58, 74, 4, 2], ['La IA es el futuro', 74, 122, -4], ['El día que se equivocó', -34, 176, 3, 3]];
-$('#chips').innerHTML = C.map(([t, , , , k]) => `<div class="chip capa"><span>${t}${k ? `<i>${k}</i>` : '<s></s>'}</span></div>`).join('');
-const demo = $('#demo'), mundo = $('#mundo'), esc = $('#esc'), tapa = $('#tapa'), ficha = $('#ficha'), videos = $$('.video'), tit = [...$('#tit').children], pasos = [...$('#pasos').children];
-const lFicha = [...ficha.querySelectorAll('.linea')], lVideo = $$('.video .linea');
-const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i }));
-const ABANICO = [[46, -122, 9, 1.04], [-46, -122, -9, 1.04], [0, -110, 0, 1.12]];  // Video 3, Video 2, Video 1 in front
-let titulo = -1;
-
-// One continuous animation from p = 0 to p = 1. Only transform and opacity change, so the browser never lays the page out again
-const escribe = (ls, p, de, paso) => ls.forEach((l, i) => { const k = tramo(p, de + i * paso, de + .025 + i * paso); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -14}px)`; });
-const hoja = (el, k, [x, y, r, e], alFrente) => { el.style.transform = `translate3d(${x * k}px,${y * k}px,0) rotate(${r * k}deg) scale(${mix(.62, e, k)})`; const z = alFrente ? '7' : '2'; if (el.style.zIndex !== z) el.style.zIndex = z; };
-function pinta(p) {
-  const abre = suave(tramo(p, .02, .1)), cierra = suave(tramo(p, .91, .98));
-  const abajo = 290 * suave(tramo(p, .22, .3)) * (1 - suave(tramo(p, .6, .68)));
-  esc.style.transform = `translate3d(0,${abajo}px,0)`;
-  tapa.style.transform = `perspective(1000px) rotateX(${-78 * abre * (1 - cierra)}deg)`;
-  hoja(ficha, suave(tramo(p, .05, .14)) * (1 - suave(tramo(p, .21, .27))), [0, -110, -2, 1.12], p > .08 && p < .25);
-  ficha.style.opacity = 1 - tramo(p, .6, .64); escribe(lFicha, p, .12, .018);
-  const sube = suave(tramo(p, .66, .75)) * (1 - suave(tramo(p, .86, .93)));
-  videos.forEach((v, i) => { v.style.opacity = tramo(p, .6, .64); hoja(v, sube, ABANICO[i], i === 2 && p > .69 && p < .9); });
-  escribe(lVideo, p, .75, .025);
-  chips.forEach(({ el, marca, d: [, x, y, r, k], i }) => {
-    const sale = suave(tramo(p, .25 + i * .007, .32 + i * .007)); let px = x * sale, py = mix(330, y, sale), pr = r * sale, op = Math.min(1, sale * 2);
-    if (k) { const junta = suave(tramo(p, .46, .54)), entra = suave(tramo(p, .57, .64)); px = mix(px, 0, junta); py = mix(mix(py, -80 + (k - 1) * 84, junta), 250, entra); pr *= 1 - junta; op *= 1 - entra; marca.style.transform = `scale(${junta})`; }
-    else { marca.style.transform = `scaleX(${tramo(p, .35 + i * .006, .37 + i * .006)})`; const cae = tramo(p, .41 + i * .008, .49 + i * .008); py += cae * cae * 900; pr += cae * 50; if (cae === 1) op = 0; }
-    el.style.opacity = op; el.style.transform = `translate3d(${px}px,${py}px,0) rotate(${pr}deg)`;
-  });
-  const t = p < .05 ? 0 : p < .24 ? 1 : p < .43 ? 2 : p < .6 ? 3 : p < .9 ? 4 : 5;
-  if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); pasos.forEach((e, i) => { e.className = i === t ? 'on' : ''; }); }
-}
-// Tap right goes forward, tap left goes back, in a loop
-const PARADAS = [0, .205, .4, .56, .84, 1];
-let P = 0, anim = 0, n = 0, tocado = false;
-function pone(p) { P = clamp(p); pinta(P); }
-function va(a, ms) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, k)); if (k < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
-// The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
-function mueveA(d) {
-  tocado = true;
-  if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
-  n += d; va(PARADAS[n], Math.max(700, Math.abs(PARADAS[n] - P) * 7200));
-}
-$$('.flecha').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); mueveA(b.classList.contains('atr') ? -1 : 1); }));
-demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
-demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === demo)) mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
-// The whole scene scales so that it always fits the screen together with its hint
-let ancho = 0;
-function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, innerWidth / 375, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; demo.style.setProperty('--e', e); mundo.style.transform = `scale(${e})`; }
-ajusta(); addEventListener('resize', ajusta);
-pone(0);
-
-</script></body></html>
+  <section class="w"><div class="f d" style="align-items:center">
+    <img class="yo-f" src="foto.jpg" alt="Mateo Ulla" width="420" height="420">
+    <div class="col"><h2>Estoy armando mi primer negocio. <em>Mirá cómo.</em></h2>
+      <p class="g s">Tengo 19 años, soy de Córdoba, Argentina, y programo desde los 14. Cada domingo cuento en un video qué hice, qué salió mal y los números como dieron.</p>
+      <p class="meta">Mi meta<b>USD 1.500</b>en un mes, antes del 1 de marzo</p>
+      <a class="b n" href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener">Seguime en Instagram</a></div>
+  </div></section>
+  <section class="w c cont" id="contacto"><h2>¿Hablamos?</h2><p class="g s">Contame qué estás armando. Respondo yo.</p><div class="dos"><a class="b" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Escribime por Instagram</a><a class="b n" href="mailto:contacto@mateoulla.me">contacto@mateoulla.me</a></div></section>
+</main>
+<footer></footer>
+<script src="sitio.js"></script></body></html>

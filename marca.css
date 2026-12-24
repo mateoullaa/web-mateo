@@ -1,0 +1,3 @@
+/* Written by tools/shorts_clipper/site_css.py from brand.json. Don't edit: change brand.json and run it again */
+@font-face { font-family: B; src: url(InterTight.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --bg: #0B0B0C; --tile: #1A1A1C; --ink: #F5F5F7; --soft: #9A9AA1; --line: #333337; --accent: #FFD400; --on: #0B0B0C; --bad: #FF5A4D; --r: 36px; color-scheme: dark; }

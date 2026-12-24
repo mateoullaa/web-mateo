@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificá un mes de contenido para tu app</title><meta name="description" content="Un asistente gratis: le contás qué hace tu app y te arma un mes de videos y carruseles.">
+<meta property="og:title" content="Planificá un mes de contenido para tu app"><meta property="og:description" content="Un asistente gratis: le contás qué hace tu app y te arma un mes de videos y carruseles."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og-asistente.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
+<style>
+.hero { padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); } .hero h1 { font-size: clamp(40px, 6.4vw, 78px); max-width: 12em; margin: auto; } .hero .g { max-width: 31em; margin: 22px auto 32px; } .hero .otro { margin-top: 10px; font-size: 17px; }
+/* The folder scene: one continuous animation the visitor moves forward and back */
+.demo { position: relative; height: 680px; overflow: hidden; contain: strict; background: var(--tile); border-radius: var(--r); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; text-align: center; }
+#mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; } .capa { will-change: transform, opacity; }
+.tit { position: absolute; inset: 30px 18px auto; } .tit > * { position: absolute; inset: 0 0 auto; font-size: clamp(32px, 8.4vw, 54px); opacity: 0; transition: opacity .22s, transform .3s; transform: translateY(22px); } .tit > .on { opacity: 1; transform: none; } .tit > .ya { transform: translateY(-22px); }
+.esc { position: absolute; left: 50%; top: 56%; width: 320px; height: 230px; margin: -115px 0 0 -160px; --cara: var(--accent); --fondo: color-mix(in srgb, var(--accent) 80%, #000); }
+.atras, .tapa { position: absolute; inset: 0; background: var(--fondo); border-radius: 6px 22px 22px 22px; } .atras::before { content: ""; position: absolute; left: 0; top: -24px; width: 128px; height: 40px; background: var(--fondo); border-radius: 16px 16px 0 0; }
+.tapa { background: var(--cara); color: var(--on); z-index: 4; transform-origin: bottom; padding: 22px 24px; font-weight: 700; font-size: 25px; line-height: 1.08; letter-spacing: -.03em; text-align: left; border-radius: 22px; }
+.hoja { position: absolute; left: 50%; top: 14px; width: 256px; height: 330px; margin-left: -128px; transform-origin: top; background: #fff; color: #1d1d1f; padding: 20px; z-index: 2; border-radius: 16px; box-shadow: 0 6px 24px #0003; font-size: 15px; line-height: 1.4; text-align: left; } .hoja b { font-size: 19px; letter-spacing: -.02em; display: block; margin-bottom: 10px; } .hoja mark { background: #ffe680; color: inherit; } .linea { display: block; } .hoja i { display: block; font-style: normal; font-weight: 700; font-size: 13px; margin-top: 9px; color: #6b6b70; } #ficha .linea { margin-bottom: 10px; }
+.chip { position: absolute; left: 50%; top: 50%; z-index: 6; opacity: 0; } .chip > span { display: block; position: relative; translate: -50% -50%; background: #fff; color: #1d1d1f; font-weight: 650; font-size: 17px; line-height: 1.1; padding: 15px 20px; white-space: nowrap; border-radius: 99px; box-shadow: 0 4px 16px #0003; }
+.chip s { position: absolute; left: 12px; right: 12px; top: 47%; height: 4px; border-radius: 9px; background: #e02020; transform-origin: left; transform: scaleX(0); } .chip i { position: absolute; left: -8px; top: -14px; font-style: normal; font-size: 14px; background: var(--accent); color: var(--on); border-radius: 99px; width: 28px; height: 28px; display: grid; place-items: center; transform: scale(0); }
+.flecha { position: absolute; z-index: 5; top: 56%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: var(--accent); color: var(--on); touch-action: manipulation; }
+.flecha svg { width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .flecha:active { background: var(--ink); color: var(--bg); } @media (hover: hover) { .flecha:hover { background: var(--ink); color: var(--bg); } }
+.flecha.atr { transform: translateX(-290px); } .flecha.ade { transform: translateX(290px); } .pasos { display: none; }
+@media (max-width: 700px) {
+  .flecha { top: calc(142px * var(--e, 1)); width: 46px; height: 46px; margin: -23px 0 0 -23px; } .flecha.atr { transform: translateX(-92px); } .flecha.ade { transform: translateX(92px); } .tit > * { font-size: clamp(30px, 8.4vw, 40px); }
+  .esc { margin-top: -91px; } .chip { top: calc(50% + 24px); }  /* the scene goes 24px down to leave the strip free */
+  .pasos { position: absolute; z-index: 5; top: calc(142px * var(--e, 1)); left: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; pointer-events: none; } .pasos i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .pasos .on { background: var(--accent); transform: scale(1.35); }
+}
+</style></head><body>
+<header class="nav"></header>
+<main>
+  <div class="hero w c">
+    <h1>Planificá un <em>mes de contenido</em> para tu app</h1>
+    <p class="g s">Le contás a un asistente qué hace tu app y te arma 8 videos y 4 carruseles. Los primeros 3, escritos completos.</p>
+    <div data-mail></div>
+    <p class="s otro">¿Tenés otro negocio, o todavía una idea? También te sirve.</p>
+  </div>
+  <div class="w"><div class="demo" id="demo" role="region" aria-label="Cómo funciona">
+    <button class="flecha atr" type="button" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="flecha ade" type="button" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    <div class="pasos" id="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="mundo"><div class="tit" id="tit"><h2>Mirá cómo <em>funciona</em></h2><h2>Le contás <em>de tu app</em></h2><h2>Descarta lo <em>genérico</em></h2><h2>Quedan <em>las buenas</em></h2><h2>Te arma <em>el mes</em></h2><h2>Vos solo <em>grabás</em></h2></div>
+    <div class="esc capa" id="esc">
+      <div class="atras"></div>
+      <div class="hoja capa" id="ficha"><b>Mi app</b><span class="linea">Hace: agenda turnos con IA por WhatsApp</span><span class="linea">Para: dueños de peluquerías</span><span class="linea">Lo último: <mark>recordatorios automáticos</mark></span><span class="linea">Siempre me preguntan: ¿y si se equivoca?</span></div>
+      <div class="hoja capa video"><b>Semana 3</b></div>
+      <div class="hoja capa video"><b>Semana 2</b></div>
+      <div class="hoja capa video"><b>Semana 1</b><span class="linea"><i>Video 1</i>"Si atendés el celular mientras cortás el pelo, <mark>estás perdiendo turnos.</mark>"</span><span class="linea"><i>Mostrá</i>El chat que agenda solo, de noche.</span><span class="linea"><i>Carrusel</i>4 mensajes que te cuestan un turno.</span></div>
+      <div class="tapa capa" id="tapa">El mes<br>de tu app</div>
+    </div>
+    <div id="chips"></div></div>
+  </div></div>
+  <section class="w c"><h2>Arrancá con el plan hecho</h2><p class="g s" style="margin:18px auto 30px;max-width:28em">Te llega por mail y lo usás en Claude, también con la cuenta gratis.</p><div data-mail></div></section>
+</main>
+<footer><p>Uso tu mail solamente para enviarte mi asistente y sumarte a mi newsletter semanal. Podés darte de baja cuando quieras.</p></footer>
+<script src="sitio.js"></script>
+<script>
+const clamp = v => Math.min(1, Math.max(0, v)), tramo = (p, a, b) => clamp((p - a) / (b - a)), suave = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+// Seven ideas come out, the generic ones fall, three stay. [text, x, y, tilt, number if it stays]
+const C = [['5 apps que uso', -70, -130, -7], ['Un día programando', 72, -84, 5], ['El turno que se pierde a la noche', -14, -34, -3, 1], ['Frase motivadora', 74, 24, 5], ['No le pongas IA a todo', -58, 74, 4, 2], ['La IA es el futuro', 74, 122, -4], ['El día que se equivocó', -34, 176, 3, 3]];
+$('#chips').innerHTML = C.map(([t, , , , k]) => `<div class="chip capa"><span>${t}${k ? `<i>${k}</i>` : '<s></s>'}</span></div>`).join('');
+const demo = $('#demo'), mundo = $('#mundo'), esc = $('#esc'), tapa = $('#tapa'), ficha = $('#ficha'), videos = $$('.video'), tit = [...$('#tit').children], pasos = [...$('#pasos').children];
+const lFicha = [...ficha.querySelectorAll('.linea')], lVideo = $$('.video .linea');
+const chips = $$('.chip').map((el, i) => ({ el, marca: el.querySelector('i, s'), d: C[i], i }));
+const ABANICO = [[46, -122, 9, 1.04], [-46, -122, -9, 1.04], [0, -110, 0, 1.12]];  // Video 3, Video 2, Video 1 in front
+let titulo = -1;
+
+// One continuous animation from p = 0 to p = 1. Only transform and opacity change, so the browser never lays the page out again
+const escribe = (ls, p, de, paso) => ls.forEach((l, i) => { const k = tramo(p, de + i * paso, de + .025 + i * paso); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -14}px)`; });
+const hoja = (el, k, [x, y, r, e], alFrente) => { el.style.transform = `translate3d(${x * k}px,${y * k}px,0) rotate(${r * k}deg) scale(${mix(.62, e, k)})`; const z = alFrente ? '7' : '2'; if (el.style.zIndex !== z) el.style.zIndex = z; };
+function pinta(p) {
+  const abre = suave(tramo(p, .02, .1)), cierra = suave(tramo(p, .91, .98));
+  const abajo = 290 * suave(tramo(p, .22, .3)) * (1 - suave(tramo(p, .6, .68)));
+  esc.style.transform = `translate3d(0,${abajo}px,0)`;
+  tapa.style.transform = `perspective(1000px) rotateX(${-78 * abre * (1 - cierra)}deg)`;
+  hoja(ficha, suave(tramo(p, .05, .14)) * (1 - suave(tramo(p, .21, .27))), [0, -110, -2, 1.12], p > .08 && p < .25);
+  ficha.style.opacity = 1 - tramo(p, .6, .64); escribe(lFicha, p, .12, .018);
+  const sube = suave(tramo(p, .66, .75)) * (1 - suave(tramo(p, .86, .93)));
+  videos.forEach((v, i) => { v.style.opacity = tramo(p, .6, .64); hoja(v, sube, ABANICO[i], i === 2 && p > .69 && p < .9); });
+  escribe(lVideo, p, .75, .025);
+  chips.forEach(({ el, marca, d: [, x, y, r, k], i }) => {
+    const sale = suave(tramo(p, .25 + i * .007, .32 + i * .007)); let px = x * sale, py = mix(330, y, sale), pr = r * sale, op = Math.min(1, sale * 2);
+    if (k) { const junta = suave(tramo(p, .46, .54)), entra = suave(tramo(p, .57, .64)); px = mix(px, 0, junta); py = mix(mix(py, -80 + (k - 1) * 84, junta), 250, entra); pr *= 1 - junta; op *= 1 - entra; marca.style.transform = `scale(${junta})`; }
+    else { marca.style.transform = `scaleX(${tramo(p, .35 + i * .006, .37 + i * .006)})`; const cae = tramo(p, .41 + i * .008, .49 + i * .008); py += cae * cae * 900; pr += cae * 50; if (cae === 1) op = 0; }
+    el.style.opacity = op; el.style.transform = `translate3d(${px}px,${py}px,0) rotate(${pr}deg)`;
+  });
+  const t = p < .05 ? 0 : p < .24 ? 1 : p < .43 ? 2 : p < .6 ? 3 : p < .9 ? 4 : 5;
+  if (t !== titulo) { titulo = t; tit.forEach((e, i) => { e.className = i === t ? 'on' : i < t ? 'ya' : ''; e.setAttribute('aria-hidden', i !== t); }); pasos.forEach((e, i) => { e.className = i === t ? 'on' : ''; }); }
+}
+// Tap right goes forward, tap left goes back, in a loop
+const PARADAS = [0, .205, .4, .56, .84, 1];
+let P = 0, anim = 0, n = 0, tocado = false;
+function pone(p) { P = clamp(p); pinta(P); }
+function va(a, ms) { cancelAnimationFrame(anim); const de = P, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / ms); pone(mix(de, a, k)); if (k < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); }
+// The closed folder looks the same at 0 and at 1, so the loop jumps between them unseen
+function mueveA(d) {
+  tocado = true;
+  if (d > 0 && n === 5) { n = 0; pone(0); } else if (d < 0 && n === 0) { n = 5; pone(1); }
+  n += d; va(PARADAS[n], Math.max(700, Math.abs(PARADAS[n] - P) * 7200));
+}
+$$('.flecha').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); mueveA(b.classList.contains('atr') ? -1 : 1); }));
+demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
+demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === demo)) mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
+// The whole scene scales so that it always fits the screen together with its hint
+let ancho = 0;
+function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, demo.clientWidth / 350, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; demo.style.setProperty('--e', e); mundo.style.transform = `scale(${e})`; }
+ajusta(); addEventListener('resize', ajusta);
+pone(0);
+</script></body></html>
