@@ -5,12 +5,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
 .hero { padding: clamp(70px, 12vw, 150px) 0 clamp(50px, 7vw, 90px); } .hero p { max-width: 30em; margin: 24px auto 34px; } .dos { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.trabas { display: flex; flex-wrap: wrap; gap: 10px; } .trabas a { text-decoration: none; border: 2px solid var(--line); border-radius: 99px; padding: 10px 20px; font-size: 17px; } .trabas a:hover { border-color: var(--accent); color: var(--accent); }
+.trabas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; } .trabas a { text-decoration: none; border: 2px solid var(--line); border-radius: 99px; padding: 10px 20px; font-size: 17px; } .trabas a:hover { border-color: var(--accent); color: var(--accent); }
 @media (min-width: 861px) { .trabas { flex-direction: column; align-items: flex-start; } }
 .fil { width: 100%; list-style: none; } .fil li { display: grid; grid-template-columns: 62px 104px 1fr; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .fil b { font-size: 56px; line-height: 1; letter-spacing: -.05em; color: var(--accent); } .fil u { display: flex; gap: 6px; justify-content: flex-end; } .fil i { height: 46px; border-radius: 7px; background: var(--accent); aspect-ratio: 9/16; } .fil .l { aspect-ratio: 16/9; } .fil .k { aspect-ratio: 4/5; background: var(--ink); }
 @media (max-width: 560px) { .fil li { grid-template-columns: 44px 92px 1fr; gap: 8px; } .fil b { font-size: 46px; } .fil u { gap: 4px; } .fil i { height: 34px; border-radius: 5px; } }
-.yo-f { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); } .meta b { font-size: clamp(40px, 5vw, 62px); letter-spacing: -.04em; line-height: 1.1; display: block; color: var(--accent); }
-.ari { text-decoration: none; } .ari img { width: 260px; height: auto; } @media (max-width: 860px) { .ari img { display: none; } } @media (min-width: 861px) { .ari { flex-direction: row; align-items: center; gap: 48px; } .ari .col { flex: 1; } } .paso { font-weight: 650; }
+.yo-f { width: 100%; max-width: 460px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); }
+.guia { margin-bottom: 36px; } .puertas { display: grid; gap: 20px; margin-bottom: 20px; } .puertas .t { padding: 34px; } @media (min-width: 861px) { .puertas { grid-template-columns: repeat(3, 1fr); } .puertas h3 { min-height: 2.1em; } }
 .cont { display: grid; gap: 14px; justify-items: center; } .cont p { margin-bottom: 12px; }
 </style></head><body>
 <header class="nav"></header>
@@ -20,20 +20,21 @@
     <p class="g s">Los prompts, las herramientas y los sistemas que uso para armar mi negocio, listos para copiar.</p>
     <div class="dos"><a class="b" href="asistente">Quiero el asistente gratis</a><a class="b n" href="recursos">Ver los recursos</a></div>
   </div>
+  <div class="w"><h2 class="c guia">¿En qué punto estás?</h2><div class="puertas">
+    <div class="t"><h3>Todavía no sé qué vender</h3><p class="g s">Preguntas y prompts para saber si una idea sirve antes de armarla.</p><a class="b n" href="recursos#idea">Validar mi idea</a></div>
+    <div class="t"><h3>Ya vendo, pero no me conocen</h3><p class="g s">Ariadna, mi asistente con IA, te planifica un mes de contenido. Gratis.</p><a class="b" href="asistente">Quiero Ariadna</a></div>
+    <div class="t a"><h3>Sé qué publicar, pero no tengo tiempo</h3><p class="g">Te hago el contenido de un mes: 12 shorts y 8 carruseles. Vos solo los subís.</p><a class="b" href="videos">Ver cómo funciona</a></div></div></div>
   <div class="w f d">
-    <a class="t x ari" href="asistente"><div class="col"><p class="paso">Primero, saber qué publicar</p><h2>Ariadna te planifica el mes</h2><p class="g s">Es un asistente con IA. Le contás qué hace tu app y te arma 8 videos y 4 carruseles, con los primeros 3 escritos completos.</p><span class="b">Quiero Ariadna, gratis</span></div><img src="icono.svg" alt="" width="260" height="260"></a>
-    <a class="t a x" href="videos" style="text-decoration:none"><p class="paso">Después, hacerlo</p><h2>Un mes de contenido para tu app</h2><p class="g">8 shorts y 4 carruseles con tu marca, hechos con Edere. Vos solo los subís.</p><span class="b">Ver cómo funciona</span></a>
-    <div class="t"><h3>¿Qué te está trabando?</h3><p class="s">Elegí y andá directo a lo que lo resuelve.</p><div class="trabas"><a href="recursos#idea">No sé si mi idea sirve</a><a href="recursos#clientes">No consigo clientes</a><a href="recursos#ia">La IA me responde genérico</a><a href="recursos#tiempo">Repito tareas a mano</a><a href="recursos#videos">No sé qué publicar</a></div></div>
-    <div class="t"><h3>Grabo un domingo. Publico toda la semana.</h3><p class="s">Lo que salió de 24 minutos de cámara, en mi segunda semana:</p><ul class="fil"><li><b>1</b>video largo<u aria-hidden="true"><i class="l"></i></u></li><li><b>6</b>shorts<u aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></u></li><li><b>2</b>carruseles<u aria-hidden="true"><i class="k"></i><i class="k"></i></u></li></ul><a class="b n" href="sistemas">Ver los sistemas</a></div>
+    <div class="t"><h3>¿Qué te está trabando?</h3><p class="s">Elegí tu problema y te llevo a lo que uso yo para resolverlo.</p><div class="trabas"><a href="recursos#idea">No sé si mi idea sirve</a><a href="recursos#clientes">No consigo clientes</a><a href="recursos#ia">La IA me responde genérico</a><a href="recursos#tiempo">Repito tareas a mano</a><a href="recursos#videos">No sé qué publicar</a></div><a class="b w2" href="recursos">Ver los recursos</a></div>
+    <div class="t"><h3>Grabo un domingo. Publico toda la semana.</h3><p class="s">Así es una semana de contenido con mis sistemas:</p><ul class="fil"><li><b>1</b>video largo<u aria-hidden="true"><i class="l"></i></u></li><li><b>6</b>shorts<u aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></u></li><li><b>5</b>carruseles<u aria-hidden="true"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></u></li></ul><a class="b w2" href="sistemas">Ver los sistemas</a></div>
   </div>
   <section class="w"><div class="f d" style="align-items:center">
-    <img class="yo-f" src="foto.jpg" alt="Mateo Ulla" width="420" height="420">
-    <div class="col"><h2>Estoy armando mi primer negocio. <em>Mirá cómo.</em></h2>
-      <p class="g s">Tengo 19 años, soy de Córdoba, Argentina, y programo desde los 14. Soy técnico en programación y futuro ingeniero en sistemas. Cada domingo cuento en un video qué hice, qué salió mal y los números como dieron.</p>
-      <p class="meta">Mi meta<b>USD 1.500</b>en un mes, antes del 1 de marzo</p>
-      <p class="s">Seguilo donde quieras:</p><div class="redes"><a href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener" data-red="instagram">Instagram</a><a href="https://www.tiktok.com/@mateoullaaa" target="_blank" rel="noopener" data-red="tiktok">TikTok</a><a href="https://www.youtube.com/@mateoullaa" target="_blank" rel="noopener" data-red="youtube">YouTube</a></div></div>
+    <img class="yo-f" src="foto.jpg" alt="Mateo Ulla" width="460" height="460">
+    <div class="col"><h2>Estoy armando mi primer negocio con IA. <em>Mirá cómo.</em></h2>
+      <p class="g s">Tengo 19 años, soy de Córdoba, Argentina, y programo desde los 14. Soy técnico en programación y futuro ingeniero en sistemas. Cada domingo cuento en mi canal de YouTube qué hice, qué salió mal y los números como dieron.</p>
+      <p class="s">Seguime para acompañarme en el proceso:</p><div class="redes"><a href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener" data-red="instagram">Instagram</a><a href="https://www.tiktok.com/@mateoullaaa" target="_blank" rel="noopener" data-red="tiktok">TikTok</a><a href="https://www.youtube.com/@mateoullaa" target="_blank" rel="noopener" data-red="youtube">YouTube</a></div></div>
   </div></section>
-  <section class="w c cont" id="contacto"><h2>¿Hablamos?</h2><p class="g s">Contame qué estás armando. Respondo yo.</p><div class="dos"><a class="b" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Escribime por Instagram</a><a class="b n" href="mailto:contacto@mateoulla.me">contacto@mateoulla.me</a></div></section>
+  <section class="w c cont" id="contacto" style="padding-top:0"><h2>¿Hablamos?</h2><p class="g s">Contame qué estás armando. Respondo yo.</p><div class="dos"><a class="b" href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Escribime por Instagram</a><a class="b n" href="mailto:contacto@mateoulla.me">contacto@mateoulla.me</a></div></section>
 </main>
 <footer></footer>
 <script src="sitio.js"></script></body></html>

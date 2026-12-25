@@ -1,20 +1,23 @@
 // Shared by every page: menu, footer, email form and video players
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const aqui = location.pathname.replace(/\.html$/, '').split('/').pop() || 'index';
-const MENU = [['recursos', 'Recursos'], ['sistemas', 'Sistemas'], ['videos', 'Contenido para tu app']];
+const MENU = [['recursos', 'Recursos'], ['sistemas', 'Sistemas'], ['videos', 'Tu mes de contenido']];
 const enlaces = MENU.map(([h, t]) => `<a class="m" href="${h}"${h === aqui ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '<a class="m" href="./#contacto">Contacto</a>';
 $('.nav').innerHTML = `<div class="w"><a class="yo" href="./"><i></i>Mateo Ulla</a>${enlaces}${aqui === 'asistente' ? '' : '<a class="b" href="asistente">Asistente gratis</a>'}<details><summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div>${enlaces}</div></details></div>`;
 $$('.nav details a').forEach(a => a.onclick = () => $('.nav details').open = false);
 const pie = $('footer'), nota = pie.innerHTML;
-pie.innerHTML = `<div class="w"><img src="icono.svg" alt="" width="56" height="56"><nav><div class="redes"><a href="https://www.instagram.com/mateoullaaa" target="_blank" rel="noopener" data-red="instagram">Instagram</a><a href="https://www.tiktok.com/@mateoullaaa" target="_blank" rel="noopener" data-red="tiktok">TikTok</a><a href="https://www.youtube.com/@mateoullaa" target="_blank" rel="noopener" data-red="youtube">YouTube</a></div><a href="mailto:contacto@mateoulla.me">contacto@mateoulla.me</a></nav>${nota}<p>© Mateo Ulla, 2026</p></div>`;
+const RED = [['instagram', 'Instagram', 'https://www.instagram.com/mateoullaaa'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@mateoullaaa'], ['youtube', 'YouTube', 'https://www.youtube.com/@mateoullaa'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/mateoulla/'], ['mail', 'contacto@mateoulla.me', 'mailto:contacto@mateoulla.me']];
+pie.innerHTML = `<div class="w"><img src="icono.svg" alt="" width="30" height="30"><p>© Mateo Ulla, ${new Date().getFullYear()}</p><nav>${RED.map(([r, t, u]) => `<a href="${u}"${r === 'mail' ? '' : ' target="_blank" rel="noopener"'} data-red="${r}" aria-label="${t}" title="${t}"></a>`).join('')}</nav>${nota}</div>`;
 
 // Network logos, in their own colors
 const NOTA = 'M12.5 0h4c.1 1.6.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.4 0-2.9-.3-4.2-1-.6-.3-1.1-.6-1.6-.9v8.7c-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.6 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1-2-1.2-3.4-3.4-3.6-5.7v-1.5c.2-1.9 1.1-3.7 2.6-5C6 9.3 8.3 8.6 10.5 9v4.4c-1-.3-2.2-.2-3 .4-.6.4-1.1 1-1.4 1.7-.2.5-.1 1.1-.1 1.6.2 1.6 1.8 3 3.5 2.9 1.1 0 2.2-.7 2.8-1.6.2-.3.4-.7.4-1.1.1-1.8.1-3.6.1-5.4z';
 const LOGOS = {
   instagram: '<defs><radialGradient id="ig" cx=".3" cy="1.05" r="1.1"><stop offset="0" stop-color="#FFD776"/><stop offset=".3" stop-color="#F9703E"/><stop offset=".6" stop-color="#D62E7A"/><stop offset="1" stop-color="#6A45D6"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>',
   tiktok: `<rect x=".3" y=".3" width="23.4" height="23.4" rx="6" fill="#000" stroke="#333337" stroke-width=".6"/><g transform="translate(4.7 4.6) scale(.62)"><path fill="#25F4EE" transform="translate(-1.3 -.9)" d="${NOTA}"/><path fill="#FE2C55" transform="translate(1.3 .9)" d="${NOTA}"/><path fill="#fff" d="${NOTA}"/></g>`,
-  youtube: '<rect y="3.5" width="24" height="17" rx="5" fill="#F03"/><path fill="#fff" d="M9.6 8.2v7.6l6.5-3.8z"/>' };
-$$('[data-red]').forEach(a => a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true">${LOGOS[a.dataset.red]}</svg>`));
+  youtube: '<rect y="3.5" width="24" height="17" rx="5" fill="#F03"/><path fill="#fff" d="M9.6 8.2v7.6l6.5-3.8z"/>',
+  linkedin: '<rect width="24" height="24" rx="6" fill="#0A66C2"/><g fill="#fff"><circle cx="7.1" cy="6.9" r="1.7"/><path d="M5.6 9.9h3v8.6h-3zM10.4 9.9h2.9v1.2c.5-.8 1.5-1.4 2.7-1.4 2.4 0 3.1 1.5 3.1 3.8v5h-3v-4.6c0-1.1-.3-1.8-1.3-1.8s-1.4.8-1.4 1.8v4.6h-3z"/></g>',
+  mail: '<rect width="24" height="24" rx="6" fill="#F5F5F7"/><g fill="none" stroke="#0B0B0C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="6.5" width="15" height="11" rx="2"/><path d="M5 7.5l7 5.5 7-5.5"/></g>' };
+$$('[data-red]').forEach((a, n) => a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true">${LOGOS[a.dataset.red].replaceAll('ig"', `ig${n}"`).replace('#ig)', `#ig${n})`)}</svg>`));
 
 // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
 // so the answer is read and, if so, the person goes there instead of /lista

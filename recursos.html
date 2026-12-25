@@ -1,23 +1,25 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recursos para emprender con IA</title><meta name="description" content="Prompts y herramientas gratis para emprender con IA, ordenados por problema y sin dejar tu mail.">
-<meta property="og:title" content="Recursos para emprender con IA"><meta property="og:description" content="Prompts y herramientas gratis para emprender con IA, ordenados por problema y sin dejar tu mail."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Recursos para emprender con IA</title><meta name="description" content="Skills, agentes, MCPs, repositorios y prompts gratis para emprender con IA, sin dejar tu mail.">
+<meta property="og:title" content="Recursos para emprender con IA"><meta property="og:description" content="Skills, agentes, MCPs, repositorios y prompts gratis para emprender con IA, sin dejar tu mail."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
 .cab { padding: clamp(56px, 8vw, 100px) 0 36px; } .cab p { margin: 18px auto 30px; }
 #q { width: 100%; max-width: 560px; height: 64px; border-radius: 99px; border: 2px solid var(--line); background: var(--tile); padding: 0 28px; font-size: 19px; display: block; margin: auto; } #q:focus { border-color: var(--accent); outline: 0; } #q::placeholder { color: var(--soft); }
 .grupo { padding: 34px 0; } .grupo h2 { font-size: clamp(28px, 3.6vw, 44px); margin-bottom: 22px; }
 .rec { background: var(--tile); border-radius: 28px; margin-bottom: 12px; } .rec summary { list-style: none; cursor: pointer; padding: 24px 28px; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center; } .rec summary::-webkit-details-marker { display: none; }
-.rec summary b { font-size: 21px; letter-spacing: -.02em; line-height: 1.2; } .rec summary span { color: var(--soft); font-size: 16px; grid-row: 2; } .rec summary i { font-style: normal; font-size: 15px; font-weight: 650; border: 2px solid var(--line); border-radius: 99px; padding: 4px 14px; grid-row: 1 / 3; grid-column: 2; } .rec summary:hover i { border-color: var(--accent); color: var(--accent); }
+.rec summary b { font-size: 21px; letter-spacing: -.02em; line-height: 1.2; } .rec summary span { color: var(--soft); font-size: 16px; grid-row: 2; } .rec summary i { font-style: normal; font-size: 17px; font-weight: 700; background: var(--k); color: #0B0B0C; border-radius: 99px; padding: 6px 16px; grid-row: 1 / 3; grid-column: 2; } .rec summary:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+[data-k=Skill] { --k: #5EDC8A; } [data-k=Agente] { --k: #FF9A5C; } [data-k=MCP] { --k: #BFA0FF; } [data-k=Repositorio] { --k: #6CC1FF; } [data-k=Prompt] { --k: #F5F5F7; } [data-k=Asistente] { --k: var(--accent); }
+.rec.tapa { display: none; } .mas { margin-top: 8px; } .tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; } .tipos button { border: 2px solid var(--k, var(--soft)); color: var(--k, var(--ink)); border-radius: 99px; padding: 8px 20px; font-size: 17px; font-weight: 650; } .tipos [aria-pressed=true] { background: var(--k, var(--ink)); border-color: var(--k, var(--ink)); color: #0B0B0C; } .rec .que { color: var(--soft); max-width: 44em; }
 .rec .in { padding: 0 28px 28px; display: grid; gap: 16px; justify-items: start; } .rec pre { font: inherit; font-size: 17px; white-space: pre-wrap; background: var(--bg); border-radius: 20px; padding: 22px 24px; width: 100%; } .rec .b { min-height: 48px; font-size: 17px; padding: 8px 24px; }
 #nada { padding: 40px 0; } .fin { margin-top: 20px; }
 </style></head><body>
 <header class="nav"></header>
 <main>
-  <div class="cab w c"><h1>¿Qué te está <em>trabando</em>?</h1><p class="g s">Prompts y herramientas que uso. Sin dejar tu mail.</p><input id="q" type="search" placeholder="Buscá: clientes, idea, videos..." aria-label="Buscar recursos"></div>
+  <div class="cab w c"><h1>¿Qué te está <em>trabando</em>?</h1><p class="g s">Skills, agentes, MCPs, repositorios y prompts. Sin dejar tu mail.</p><input id="q" type="search" placeholder="Buscá: clientes, idea, videos..." aria-label="Buscar recursos"><div class="tipos" id="tipos" role="group" aria-label="Filtrar por tipo"></div></div>
   <div class="w" id="lista"></div>
   <p class="w c g s" id="nada" hidden>No tengo nada de eso todavía. <a href="https://ig.me/m/mateoullaaa" target="_blank" rel="noopener">Pedímelo por Instagram</a>.</p>
-  <section class="w"><div class="t a fin"><h2>¿Tenés una app para mostrar?</h2><p class="g">Ariadna te planifica un mes de contenido en una charla.</p><a class="b" href="asistente">Quiero Ariadna, gratis</a></div></section>
+  <section class="w"><div class="t a fin"><h2>¿No sabés qué publicar?</h2><p class="g">Ariadna te planifica un mes de contenido en una charla.</p><a class="b" href="asistente">Quiero Ariadna, gratis</a></div></section>
 </main>
 <footer></footer>
 <script src="sitio.js"></script><script src="recursos.js"></script></body></html>
