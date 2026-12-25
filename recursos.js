@@ -46,7 +46,7 @@ Al final, dame un ejemplo hecho para que lo corrija.`],
 Escribime 5 primeras frases. Cada una tiene que hablar de un problema de esa persona, entenderse sola y no contar la respuesta. Nada de "hoy les voy a contar". 25 palabras como máximo.
 
 Después decime cuál es la más floja y por qué.`],
-    ['Asistente', 'Un mes de contenido para tu app', 'Te entrevista y te arma 8 videos y 4 carruseles. Gratis', 'asistente'],
+    ['Asistente', 'Ariadna: un mes de contenido para tu app', 'Te entrevista y te arma 8 videos y 4 carruseles. Gratis', 'asistente'],
     ['Herramienta', 'faster-whisper: pasá tu voz a texto', 'Lo que usa mi editor para poner los subtítulos. Gratis, para el que programa', 'https://github.com/SYSTRAN/faster-whisper']]],
 ];
 const sin = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

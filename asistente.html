@@ -2,9 +2,9 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planificá un mes de contenido para tu app</title><meta name="description" content="Un asistente gratis: le contás qué hace tu app y te arma un mes de videos y carruseles.">
 <meta property="og:title" content="Planificá un mes de contenido para tu app"><meta property="og:description" content="Un asistente gratis: le contás qué hace tu app y te arma un mes de videos y carruseles."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og-asistente.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
-.hero { padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); } .hero h1 { font-size: clamp(40px, 6.4vw, 78px); max-width: 12em; margin: auto; } .hero .g { max-width: 31em; margin: 22px auto 32px; } .hero .otro { margin-top: 10px; font-size: 17px; }
+.hero { padding: clamp(60px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); } .hero h1 { font-size: clamp(40px, 6.4vw, 78px); max-width: 12em; margin: auto; } .hero .g { max-width: 31em; margin: 22px auto 32px; } .ella { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 26px; } .hero .otro { margin-top: 10px; font-size: 17px; }
 /* The folder scene: one continuous animation the visitor moves forward and back */
 .demo { position: relative; height: 680px; overflow: hidden; contain: strict; background: var(--tile); border-radius: var(--r); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; text-align: center; }
 #mundo { position: absolute; inset: 0 0 auto; height: 680px; transform-origin: top; } .capa { will-change: transform, opacity; }
@@ -27,8 +27,9 @@
 <header class="nav"></header>
 <main>
   <div class="hero w c">
+    <p class="ella"><img src="icono.svg" alt="" width="64" height="64">Ariadna</p>
     <h1>Planificá un <em>mes de contenido</em> para tu app</h1>
-    <p class="g s">Le contás a un asistente qué hace tu app y te arma 8 videos y 4 carruseles. Los primeros 3, escritos completos.</p>
+    <p class="g s">Le contás a Ariadna, un asistente con IA, qué hace tu app y te arma 8 videos y 4 carruseles. Los primeros 3, escritos completos.</p>
     <div data-mail></div>
     <p class="s otro">¿Tenés otro negocio, o todavía una idea? También te sirve.</p>
   </div>
@@ -47,6 +48,7 @@
     </div>
     <div id="chips"></div></div>
   </div></div>
+  <section class="w c" style="padding-bottom:0"><h2>¿Por qué <em>Ariadna</em>?</h2><p class="g s" style="margin:18px auto 0;max-width:28em">En el mito griego, Ariadna le da a Teseo un hilo para que encuentre la salida del laberinto. Esta te da uno para que sepas qué publicar.</p></section>
   <section class="w c"><h2>Arrancá con el plan hecho</h2><p class="g s" style="margin:18px auto 30px;max-width:28em">Te llega por mail y lo usás en Claude, también con la cuenta gratis.</p><div data-mail></div></section>
 </main>
 <footer><p>Uso tu mail solamente para enviarte mi asistente y sumarte a mi newsletter semanal. Podés darte de baja cuando quieras.</p></footer>
