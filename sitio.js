@@ -25,14 +25,18 @@ const LOGOS = {
 $$('[data-red]').forEach((a, n) => a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true">${LOGOS[a.dataset.red].replaceAll('ig"', `ig${n}"`).replace('#ig)', `#ig${n})`)}</svg>`));
 
 // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
-// so the answer is read and, if so, the person goes there instead of /lista
+// so the answer is read and, if so, the person goes there instead of /lista. Only Kit's own addresses are followed
+const KIT = ['https://app.kit.com', 'https://app.convertkit.com'];
+const deKit = u => { try { return KIT.includes(new URL(u).origin); } catch { return false; } };
 $$('[data-mail]').forEach(el => {
-  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button class="b">Lo quiero</button></form><p class="s">100% gratis. Los domingos también te llega mi newsletter.</p>';
+  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button class="b">Lo quiero</button></form><p class="s" role="alert" hidden>No pude anotarte. Probá de nuevo en un rato o escribime a <a href="mailto:contacto@mateoulla.me">contacto@mateoulla.me</a>.</p><p class="s">100% gratis. Los domingos también te llega mi newsletter.</p>';
   el.firstChild.onsubmit = async e => { e.preventDefault();
-    const mail = $('input', el).value, d = new FormData(); d.append('email_address', mail); $('button', el).disabled = true;
-    let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
-    try { sessionStorage.setItem('mail', mail); } catch {}
-    location.href = r.status === 'quarantined' && r.url ? r.url : 'lista'; };
+    const boton = $('button', el), error = $('[role=alert]', el), d = new FormData(); d.append('email_address', $('input', el).value);
+    boton.disabled = true; error.hidden = true;
+    let r; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
+    if (r?.status === 'success') location.href = 'lista';
+    else if (r?.status === 'quarantined' && deKit(r.url)) location.href = r.url;
+    else { error.hidden = false; boton.disabled = false; } };
 });
 
 // Players. One video sounds at a time
@@ -52,7 +56,8 @@ reps.forEach(r => {
   v.ontimeupdate = v.onseeked = pinta; v.onplay = v.onpause = v.onended = estado; pinta();
 });
 
-// Visit counter (goatcounter.com, no cookies). Empty: nothing loads. Put the site's code here to turn it on
+// Visit counter (goatcounter.com, no cookies). Empty: nothing loads. Put the site's code here to turn it on,
+// and add gc.zgo.at (script-src) and the goatcounter.com address (connect-src, img-src) to the CSP of every page
 const CONTADOR = '';
 if (CONTADOR && !/^(localhost|127\.)/.test(location.hostname)) {
   const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
