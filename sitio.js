@@ -27,7 +27,7 @@ $$('[data-mail]').forEach(el => {
     const mail = $('input', el).value, d = new FormData(); d.append('email_address', mail); $('button', el).disabled = true;
     let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
     try { sessionStorage.setItem('mail', mail); } catch {}
-    location.href = r.status === 'quarantined' && r.url ? r.url : 'lista'; };
+    location.href = r.status === 'quarantined' && typeof r.url === 'string' && /^https:\/\//i.test(r.url) ? r.url : 'lista'; };
 });
 
 // Players. One video sounds at a time

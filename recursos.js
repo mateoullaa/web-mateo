@@ -46,7 +46,7 @@ Al final, decime de qué se quejan los que ya lo compraron, con el link de cada 
 Primero haceme preguntas, de a una, hasta entender mi caso. Si una respuesta mía es muy general, repreguntá. Cuando tengas lo que te falta, resumime en 5 líneas lo que entendiste y esperá mi OK.`]]],
   ['tiempo', 'Automatizá tareas', [
     ['MCP', 'desktop-hands: Claude usa tu Windows', 'Para tareas en programas que no se conectan con nada', 'https://github.com/mateoullaa/desktop-hands-mcp', 'Lo armé yo. Claude ve la pantalla, hace clic y escribe. Vos aprobás cada acción.'],
-    ['Skill', 'skill-builder: armá tus propias skills', 'Cuando le explicás lo mismo a Claude todas las semanas', 'https://github.com/nateherkai/a-bunch-of-skills/tree/main/.claude/skills/skill-builder', 'Te guía para convertir una tarea en una skill, y revisa las que ya tenés. De Nate Herk.'],
+    ['Skill', 'skill-builder: armá tus propias skills', 'Cuando le explicás lo mismo a Claude todas las semanas', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/skill-builder', 'Te guía para convertir una tarea en una skill, y revisa las que ya tenés. De Nate Herk.'],
     ['Repositorio', 'LocalSend: del celular a la compu', 'Pasás los videos sin cable y sin subirlos a ningún lado. Gratis', 'https://github.com/localsend/localsend', 'Funciona entre Windows, Mac, Linux, Android y iPhone, por tu red.'],
     ['Skill', 'skill-creator: creá una skill y medila', 'Cuando querés saber si tu skill mejora algo', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/skill-creator', 'Arma la skill, la prueba con casos y compara los resultados.'],
     ['Skill', 'mcp-builder: conectá Claude con otro programa', 'Cuando el programa que usás no tiene conexión con la IA', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/mcp-builder', 'Guía a Claude para armar un MCP propio.'],
@@ -123,4 +123,4 @@ function filtra() {
 }
 $$('.grupo').forEach(g => { const m = document.createElement('button'); m.type = 'button'; m.className = 'b n mas'; m.onclick = () => { if (g.dataset.abierto) { delete g.dataset.abierto; g.scrollIntoView(); } else g.dataset.abierto = 1; filtra(); }; g.append(m); });
 $('#q').oninput = filtra; filtra();
-if (location.hash) $(location.hash)?.scrollIntoView();
+if (location.hash) { try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {} }
