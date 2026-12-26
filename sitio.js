@@ -3,8 +3,12 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 const aqui = location.pathname.replace(/\.html$/, '').split('/').pop() || 'index';
 const MENU = [['recursos', 'Recursos'], ['sistemas', 'Sistemas'], ['videos', 'Tu mes de contenido']];
 const enlaces = MENU.map(([h, t]) => `<a class="m" href="${h}"${h === aqui ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '<a class="m" href="./#contacto">Contacto</a>';
-$('.nav').innerHTML = `<div class="w"><a class="yo" href="./"><i></i>Mateo Ulla</a>${enlaces}${aqui === 'asistente' ? '' : '<a class="b" href="asistente">Asistente gratis</a>'}<details><summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div>${enlaces}</div></details></div>`;
-$$('.nav details a').forEach(a => a.onclick = () => $('.nav details').open = false);
+$('.nav').innerHTML = `<div class="w"><a class="yo" href="./"><i></i>Mateo Ulla</a>${enlaces}${aqui === 'asistente' ? '' : '<a class="b" href="asistente">Asistente gratis</a>'}<details><summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div>${enlaces}<a class="b" href="${aqui === 'asistente' ? '#correo' : 'asistente'}">Asistente gratis</a></div></details></div>`;
+// Phone menu: full screen, so what's behind can't be reached until it closes (button, link, Escape or a wider screen)
+const menu = $('.nav details'), fondo = () => ['main', 'footer'].forEach(s => $(s).inert = menu.open), cierra = () => { menu.open = false; fondo(); };
+menu.ontoggle = fondo; $$('a', menu).forEach(a => a.onclick = cierra);
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { cierra(); $('summary', menu).focus(); } });
+matchMedia('(min-width: 861px)').onchange = e => { if (e.matches) cierra(); };
 const pie = $('footer'), nota = pie.innerHTML;
 const RED = [['instagram', 'Instagram', 'https://www.instagram.com/mateoullaaa'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@mateoullaaa'], ['youtube', 'YouTube', 'https://www.youtube.com/@mateoullaa'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/mateoulla/'], ['mail', 'contacto@mateoulla.me', 'mailto:contacto@mateoulla.me']];
 pie.innerHTML = `<div class="w"><img src="icono.svg" alt="" width="30" height="30"><p>© Mateo Ulla, ${new Date().getFullYear()}</p><nav>${RED.map(([r, t, u]) => `<a href="${u}"${r === 'mail' ? '' : ' target="_blank" rel="noopener"'} data-red="${r}" aria-label="${t}" title="${t}"></a>`).join('')}</nav>${nota}</div>`;

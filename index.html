@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mateo Ulla: emprender con IA</title><meta name="description" content="Los prompts, las herramientas y los sistemas con IA que uso para armar mi negocio, listos para copiar.">
 <meta property="og:title" content="Mateo Ulla: emprender con IA"><meta property="og:description" content="Los prompts, las herramientas y los sistemas con IA que uso para armar mi negocio, listos para copiar."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
@@ -12,6 +12,17 @@
 .yo-f { width: 100%; max-width: 460px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); }
 .guia { margin-bottom: 36px; } .puertas { display: grid; gap: 20px; margin-bottom: 20px; } .puertas .t { padding: 34px; } @media (min-width: 861px) { .puertas { grid-template-columns: repeat(3, 1fr); } .puertas h3 { min-height: 2.1em; } }
 .cont { display: grid; gap: 14px; justify-items: center; } .cont p { margin-bottom: 12px; }
+/* Phones: the doors and the problems become rows you tap, with an arrow. The button covers its whole row */
+@media (max-width: 860px) {
+  .hero { padding: 40px 0 44px; } .hero p { margin: 16px auto 24px; } .dos { flex-direction: column; align-items: center; gap: 10px; }
+  .guia { margin-bottom: 18px; } .puertas { gap: 10px; margin-bottom: 12px; }
+  .puertas .t { position: relative; gap: 0; justify-content: center; min-height: 78px; padding: 16px 52px 16px 20px; border-radius: 22px; } .puertas h3 { font-size: 20px; line-height: 1.15; } .puertas .t:active { background: var(--line); } .puertas .a:active { background: var(--ink); }
+  .puertas .t > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .puertas .t .b { position: absolute; inset: 0; width: auto; max-width: none; min-height: 0; margin: 0; padding: 0 24px 0 0; justify-content: flex-end; background: none; border: 0; border-radius: inherit; overflow: hidden; text-indent: -999px; transform: none; outline-offset: -5px; } .puertas .a .b::after { border-color: var(--on); }
+  .trabas { display: grid; gap: 0; width: 100%; margin: 0; } .trabas a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 8px 5px 8px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 18px; font-weight: 600; line-height: 1.25; }
+  .fil li { grid-template-columns: 36px auto 1fr; gap: 8px; padding: 10px 0; } .fil b { font-size: 40px; } .fil u { gap: 3px; } .fil i { height: clamp(20px, 7vw, 40px); border-radius: 4px; }
+  .yo-f { max-width: none; } .f .col { margin-top: 12px; } .cont { gap: 8px; } .cont .dos { width: 100%; }
+}
 </style></head><body>
 <header class="nav"></header>
 <main>

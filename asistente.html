@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Planificá tu mes de contenido</title><meta name="description" content="Un asistente gratis: le contás qué vendés y te arma un mes de videos y carruseles.">
 <meta property="og:title" content="Planificá tu mes de contenido"><meta property="og:description" content="Un asistente gratis: le contás qué vendés y te arma un mes de videos y carruseles."><meta property="og:type" content="website"><meta property="og:image" content="https://mateoulla.me/og-asistente.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
@@ -23,6 +23,11 @@
   .esc { margin-top: -91px; } .chip { top: calc(50% + 24px); }  /* the scene goes 24px down to leave the strip free */
   .pasos { position: absolute; z-index: 5; top: calc(142px * var(--e, 1)); left: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; pointer-events: none; } .pasos i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .pasos .on { background: var(--accent); transform: scale(1.35); }
 }
+/* Phones: the email form shows without scrolling */
+@media (max-width: 860px) {
+  main a:not(.b) { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  .hero { padding: 22px 0 34px; } .ella { gap: 10px; font-size: 23px; margin-bottom: 12px; } .ella img { width: 40px; height: 40px; } .hero h1 { font-size: clamp(32px, 9.6vw, 58px); } .hero .g { margin: 12px auto 18px; font-size: 17px; line-height: 1.4; } .hero .otro { font-size: 16px; line-height: 1.4; }
+}
 </style></head><body>
 <header class="nav"></header>
 <main>
@@ -30,7 +35,7 @@
     <p class="ella"><img src="icono.svg" alt="" width="64" height="64">Ariadna</p>
     <h1>Planificá tu <em>mes de contenido</em></h1>
     <p class="g s">Contale a Ariadna, mi asistente con IA, qué vendés. Te arma 12 videos y 8 carruseles, con los primeros 3 videos escritos completos.</p>
-    <div data-mail></div>
+    <div data-mail id="correo"></div>
     <p class="s otro">¿Tenés solamente una idea, o todavía nada? También te sirve.</p>
   </div>
   <div class="w"><div class="demo" id="demo" role="region" aria-label="Cómo funciona">
@@ -100,9 +105,9 @@ function mueveA(d) {
 $$('.flecha').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); mueveA(b.classList.contains('atr') ? -1 : 1); }));
 demo.addEventListener('click', e => { const r = demo.getBoundingClientRect(); mueveA(tocado && e.clientX < r.left + r.width / 2 ? -1 : 1); });
 demo.tabIndex = 0; demo.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === demo)) mueveA(1); if (e.key === 'ArrowLeft') mueveA(-1); });
-// The whole scene scales so that it always fits the screen together with its hint
+// The whole scene scales so that it always fits the screen together with its hint. On phones the empty floor under the folder is cut (680 to 590)
 let ancho = 0;
-function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const e = Math.max(.42, Math.min(1, demo.clientWidth / 350, (innerHeight - 24) / 680)); demo.style.height = 680 * e + 'px'; demo.style.setProperty('--e', e); mundo.style.transform = `scale(${e})`; }
+function ajusta() { if (innerWidth === ancho) return; ancho = innerWidth; const alto = ancho <= 700 ? 590 : 680, e = Math.max(.42, Math.min(1, demo.clientWidth / 350, (innerHeight - 24) / alto)); demo.style.height = alto * e + 'px'; demo.style.setProperty('--e', e); mundo.style.transform = `scale(${e})`; }
 ajusta(); addEventListener('resize', ajusta);
 pone(0);
 </script></body></html>
