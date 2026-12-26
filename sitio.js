@@ -22,7 +22,7 @@ $$('[data-red]').forEach((a, n) => a.insertAdjacentHTML('afterbegin', `<svg view
 // Kit form "Plantilla" (10364458). Kit may answer "quarantined" with a check page the person has to pass,
 // so the answer is read and, if so, the person goes there instead of /lista
 $$('[data-mail]').forEach(el => {
-  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button class="b">Lo quiero</button></form><p class="s">100% gratis</p>';
+  el.className = 'mail'; el.innerHTML = '<form><input type="email" required placeholder="Tu email" aria-label="Tu email" autocomplete="email"><button class="b">Lo quiero</button></form><p class="s">100% gratis. Los domingos también te llega mi newsletter.</p>';
   el.firstChild.onsubmit = async e => { e.preventDefault();
     const mail = $('input', el).value, d = new FormData(); d.append('email_address', mail); $('button', el).disabled = true;
     let r = {}; try { r = await (await fetch('https://app.kit.com/forms/10364458/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } })).json(); } catch {}
