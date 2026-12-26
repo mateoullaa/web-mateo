@@ -1,9 +1,10 @@
 // Shared by every page: menu, footer, email form and video players
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const aqui = location.pathname.replace(/\.html$/, '').split('/').pop() || 'index';
-const MENU = [['recursos', 'Recursos'], ['sistemas', 'Sistemas'], ['videos', 'Tu mes de contenido']];
+const MENU = [['recursos', 'Recursos'], ['sistemas', 'Sistemas'], ['asistente', 'Asistente gratis']];
 const enlaces = MENU.map(([h, t]) => `<a class="m" href="${h}"${h === aqui ? ' aria-current="page"' : ''}>${t}</a>`).join('') + '<a class="m" href="./#contacto">Contacto</a>';
-$('.nav').innerHTML = `<div class="w"><a class="yo" href="./"><i></i>Mateo Ulla</a>${enlaces}${aqui === 'asistente' ? '' : '<a class="b" href="asistente">Asistente gratis</a>'}<details><summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div>${enlaces}<a class="b" href="${aqui === 'asistente' ? '#correo' : 'asistente'}">Asistente gratis</a></div></details></div>`;
+const oferta = aqui === 'videos' ? '' : '<a class="b" href="videos">Tu mes de contenido</a>';  // what he sells is the button that stands out
+$('.nav').innerHTML = `<div class="w"><a class="yo" href="./"><i></i>Mateo Ulla</a>${enlaces}${oferta}<details><summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div>${enlaces}${oferta}</div></details></div>`;
 // Phone menu: full screen, so what's behind can't be reached until it closes (button, link, Escape or a wider screen)
 const menu = $('.nav details'), fondo = () => ['main', 'footer'].forEach(s => $(s).inert = menu.open), cierra = () => { menu.open = false; fondo(); };
 menu.ontoggle = fondo; $$('a', menu).forEach(a => a.onclick = cierra);
