@@ -74,7 +74,7 @@ footer { border-top: 1px solid var(--line); padding: 18px 0; color: var(--soft);
   html:has(.nav details[open]) { overflow: hidden; } .nav:has(details[open])::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg); }
 
   /* Arrow of everything that opens another page (right) or opens in place (down) */
-  .puertas .b::after, .trabas a::after, .rec summary::after { content: ""; flex: none; width: 10px; height: 10px; border: solid var(--soft); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+  .puertas .b::after, .rec summary::after { content: ""; flex: none; width: 10px; height: 10px; border: solid var(--soft); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
 
   /* Email form: two separate pieces, easier to read and to tap */
   .mail p { margin-top: 12px; font-size: 16px; line-height: 1.4; } .mail .b { width: auto; }
