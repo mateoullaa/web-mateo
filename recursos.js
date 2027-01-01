@@ -1,5 +1,15 @@
 // Resources by goal, prompts last. Each: [kind, title, when it helps, content or link, what it is (links only)]
 const GRUPOS = [
+  ['videos', 'Creá contenido', [
+    ['Asistente', 'Ariadna: tu mes de contenido', 'Te entrevista y te arma 12 videos y 8 carruseles. Gratis', 'asistente', 'Le contás qué vendés y te llevás el plan del mes, con los primeros 3 videos escritos completos.'],
+    ['Repositorio', 'faster-whisper: pasá tu voz a texto', 'Cuando tenés un audio y lo necesitás escrito. Gratis, para el que programa', 'https://github.com/SYSTRAN/faster-whisper', 'Transcribe audio y video en tu compu.'],
+    ['Skill', 'content-creator: textos con tu voz', 'Para notas y posteos que suenen siempre a vos', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/content-creator', 'Revisa cómo escribís y trae formatos para cada red. De Alireza Rezvani.'],
+    ['Skill', 'nano-banana-2-image-generation-master: imágenes con más control', 'Cuando la IA te devuelve cualquier imagen', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/nano-banana-2-image-generation-master', 'Convierte tu pedido en una ficha con luz, cámara y escena. Necesitás un generador de imágenes conectado.'],
+    ['Prompt', 'La primera frase del video', 'Cuando la gente se va a los 3 segundos', `Este es el tema de mi video: [tema]. Lo mira: [quién].
+
+Escribime 5 primeras frases. Cada una tiene que hablar de un problema de esa persona, entenderse sola y no contar la respuesta. Nada de "hoy les voy a contar". 25 palabras como máximo.
+
+Después decime cuál es la más floja y por qué.`]]],
   ['idea', 'Validá tu idea', [
     ['Skill', 'grill-me: que te interrogue', 'Cuando tenés el plan en la cabeza y no en un papel', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/grill-me', 'Claude te hace preguntas sobre tu plan hasta entenderlo entero, y guarda cada respuesta en un archivo. Basada en la de Nate Herk.'],
     ['Skill', 'brainstorming: pensá antes de construir', 'Cuando tenés una idea suelta y ganas de empezar ya', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/brainstorming', 'Claude te pregunta qué querés lograr y te propone un diseño antes de tocar nada.'],
@@ -57,16 +67,6 @@ Primero haceme preguntas, de a una, hasta entender mi caso. Si una respuesta mí
 Convertila en instrucciones para que la hagas vos. Separá qué podés hacer solo, qué tengo que revisar yo y qué dato te falta. Antes de escribirlas, preguntame lo que no quedó claro.
 
 Al final, dame un ejemplo hecho para que lo corrija.`]]],
-  ['videos', 'Creá contenido', [
-    ['Asistente', 'Ariadna: tu mes de contenido', 'Te entrevista y te arma 12 videos y 8 carruseles. Gratis', 'asistente', 'Le contás qué vendés y te llevás el plan del mes, con los primeros 3 videos escritos completos.'],
-    ['Repositorio', 'faster-whisper: pasá tu voz a texto', 'Cuando tenés un audio y lo necesitás escrito. Gratis, para el que programa', 'https://github.com/SYSTRAN/faster-whisper', 'Transcribe audio y video en tu compu.'],
-    ['Skill', 'content-creator: textos con tu voz', 'Para notas y posteos que suenen siempre a vos', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/content-creator', 'Revisa cómo escribís y trae formatos para cada red. De Alireza Rezvani.'],
-    ['Skill', 'nano-banana-2-image-generation-master: imágenes con más control', 'Cuando la IA te devuelve cualquier imagen', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/nano-banana-2-image-generation-master', 'Convierte tu pedido en una ficha con luz, cámara y escena. Necesitás un generador de imágenes conectado.'],
-    ['Prompt', 'La primera frase del video', 'Cuando la gente se va a los 3 segundos', `Este es el tema de mi video: [tema]. Lo mira: [quién].
-
-Escribime 5 primeras frases. Cada una tiene que hablar de un problema de esa persona, entenderse sola y no contar la respuesta. Nada de "hoy les voy a contar". 25 palabras como máximo.
-
-Después decime cuál es la más floja y por qué.`]]],
   ['pagina', 'Armá tu página', [
     ['Skill', 'frontend-design: que no parezca hecha con IA', 'Cuando todas tus páginas salen iguales', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/frontend-design', 'Le da a Claude criterio de diseño antes de escribir el código.'],
     ['Skill', 'scrollcraft: una página que se mueve al bajar', 'Para mostrar un producto con impacto', 'https://github.com/mateoullaa/Claude-Plugins/tree/main/skills/scrollcraft', 'Te entrevista y arma una página donde el scroll mueve las escenas. De Nate Herk.'],
