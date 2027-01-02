@@ -16,7 +16,15 @@ frame.onpointerdown = e => { drag = true; frame.setPointerCapture(e.pointerId); 
 frame.onpointermove = e => drag && at(e);
 frame.onpointerup = frame.onpointercancel = () => { drag = false; };
 ln.onkeydown = e => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { cut(pos + d); e.preventDefault(); } };
-const label = () => { const en = root.lang === "en"; $("#play").textContent = fin.paused ? (en ? "Play" : "Reproducir") : en ? "Pause" : "Pausar"; $("#sound").textContent = fin.muted ? (en ? "Sound on" : "Con sonido") : en ? "Sound off" : "Sin sonido"; };
+const ICON = {"play": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12.5-7.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>", "pause": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\" stroke-width=\"3.4\"/></svg>", "mute": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"m16 9.5 5 5m0-5-5 5\"/></svg>", "sound": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\" fill=\"currentColor\"/><path d=\"M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11\"/></svg>"}, vol = $("#vol"), WORDS = { es: ["Reproducir", "Pausar", "Activar sonido", "Silenciar", "Volumen"], en: ["Play", "Pause", "Turn sound on", "Mute", "Volume"] };
+const set = (b, name, text) => { b.innerHTML = ICON[name]; b.title = text; b.setAttribute("aria-label", text); };
+const label = () => {
+  const w = WORDS[root.lang === "en" ? "en" : "es"];
+  set($("#play"), fin.paused ? "play" : "pause", w[fin.paused ? 0 : 1]); set($("#sound"), fin.muted ? "mute" : "sound", w[fin.muted ? 2 : 3]);
+  vol.value = fin.muted ? 0 : Math.round(fin.volume * 100); vol.style.setProperty("--p", vol.value + "%"); vol.setAttribute("aria-label", w[4]);
+};
+fin.volume = .5; vol.hidden = fin.volume !== .5; fin.volume = 1;                     // some phones only let their own buttons change it
+vol.oninput = () => { const n = Number(vol.value); if (n) fin.volume = n / 100; fin.muted = !n; };
 fin.onplay = () => { raw.play().catch(() => { }); label(); };
 fin.onpause = () => { raw.pause(); label(); };
 fin.onvolumechange = label;
@@ -25,7 +33,7 @@ $("#sound").onclick = () => { fin.muted = !fin.muted; if (fin.paused) { held = f
 setInterval(() => { if (!fin.paused && !raw.seeking && Math.abs(raw.currentTime - fin.currentTime) > .07) raw.currentTime = fin.currentTime + .02; }, 300);
 
 // Spanish is what the page is written in; English is here. A video's title carries its own.
-const EN = { nav: "Your month of content", h1: "You talk.<br>It does the rest.", say: "Drag the red button. On the left, what I recorded. On the right, what I posted.", want: "I want my month of content", see: "See the videos",
+const EN = { nav: "Your month of content", h1: "You talk.<br>It does the rest.", say: "Drag the red button. On the left, what I recorded. On the right, how it turns out.", want: "I want my month of content", see: "See the videos",
   a1: "What I record", a2: "With mistakes and silences.", b1: "What I post", b2: "No mistakes, with subtitles and animations.", how: "Step by step",
   s1: "Ideas", s1t: "The AI suggests topics. You choose.", s2: "Script", s2t: "It writes it the way you talk.", s3: "Recording", s3t: "You talk to the camera with the script in sight.", s4: "Editing", s4t: "It cuts the mistakes, adds subtitles and animates.", s5: "Posting", s5t: "It gets scheduled on your networks, on the days you choose.",
   wall: "These came out of Nuntia", beta: "It's still a beta", betat: "For now I use it myself, for my videos and my clients' videos. If you want your month of content, I make it with Nuntia and you see it finished before you pay. My videos and the offer page are in Spanish.", mine: "I want mine", by: "Nuntia, made by",
