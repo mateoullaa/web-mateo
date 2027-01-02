@@ -9,9 +9,6 @@
 <link rel="icon" href="icono-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icono-180.png"><link rel="stylesheet" href="marca.css"><link rel="stylesheet" href="estilo.css">
 <style>
 .hero { padding: clamp(70px, 12vw, 150px) 0 clamp(50px, 7vw, 90px); } .hero p { max-width: 30em; margin: 24px auto 34px; } .dos { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.trabas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; } .trabas a { text-decoration: none; border: 2px solid var(--line); border-radius: 99px; padding: 10px 20px; font-size: 17px; } .trabas a:hover { border-color: var(--accent); color: var(--accent); }
-@media (min-width: 861px) { .trabas { flex-direction: column; align-items: flex-start; } }
-.ruta { list-style: none; width: 100%; display: grid; } .ruta li { position: relative; padding: 9px 0 9px 42px; font-size: 22px; line-height: 1.3; } .ruta li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 16px; height: 16px; border-radius: 50%; background: var(--soft); } .ruta li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 31px; bottom: -15px; width: 2px; background: var(--line); } .ruta .yo2 { font-weight: 700; } .ruta .yo2::before { background: var(--accent); }
 .yo-f { width: 100%; max-width: 460px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); }
 .guia { margin-bottom: 36px; } .puertas { display: grid; gap: 20px; margin-bottom: 20px; } .puertas .t { padding: 34px; } @media (min-width: 861px) { .puertas { grid-template-columns: repeat(3, 1fr); } .puertas h3 { min-height: 2.1em; } }
 .dib { height: 132px; display: flex; align-items: center; } .dib i { width: 84px; height: 84px; border-radius: 24px; background: var(--bg); display: grid; place-items: center; } .dib i > * { width: 50px; height: 50px; } .dib svg { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -26,9 +23,6 @@
   .puertas .a { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 20px; } .puertas .a h3 { font-size: 27px; } .puertas .a:active { background: var(--accent); } .pz { height: min(176px, 44vw); margin-bottom: 14px; } .pz img { height: min(138px, 34vw); } .pz img:nth-child(2) { height: min(176px, 44vw); }
   main .puertas .t .b { grid-column: 1 / -1; justify-content: flex-start; gap: 10px; width: auto; max-width: none; min-height: 46px; margin: 0; padding: 0; background: none; border: 0; color: var(--accent); transform: none; } .puertas .b::before { content: ""; position: absolute; inset: 0; border-radius: 26px; } .puertas .b::after { border-color: currentColor; }
   main .puertas .a .b { justify-content: center; min-height: 54px; margin-top: 10px; background: var(--on); }
-  .menos { gap: 10px; padding-block: 18px; } .menos h3 { font-size: clamp(24px, 6.6vw, 30px); } main .menos .w2 { width: auto; min-height: 48px; padding: 8px 24px; font-size: 17px; } .menos > .s { display: none; }  /* these two boxes stay small so the doors stand out */
-  .trabas { flex-wrap: nowrap; gap: 8px; width: calc(100% + 2 * var(--p)); margin: 0 calc(-1 * var(--p)); padding: 2px var(--p); overflow-x: auto; scrollbar-width: none; } .trabas::-webkit-scrollbar { display: none; } .trabas a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
-  .ruta { grid-template-columns: 1.25fr 1fr 1fr; row-gap: 14px; } .ruta li { padding: 22px 4px 0 0; font-size: 15px; line-height: 1.2; } .ruta li::before { left: 0; top: 0; width: 12px; height: 12px; } .ruta li:not(:last-child)::after { left: 16px; right: 4px; top: 5px; bottom: auto; width: auto; height: 2px; } .ruta li:nth-child(3)::after { right: 0; }
   .yo-f { max-width: none; } .f .col { margin-top: 12px; } .cont { gap: 8px; } .cont .dos { width: 100%; }
 }
 /* Two doors and what you build */
@@ -51,10 +45,6 @@
     <li><i>2</i><h3>Una marca que reconocen</h3><p class="s">Ven una publicación tuya y saben de quién es antes de leer el nombre.</p></li>
     <li><i>3</i><h3>Clientes que te encuentran</h3><p class="s">Te conocen por lo que publicás. No tenés que salir a buscarlos.</p></li>
   </ol></section>
-  <div class="w f d">
-    <div class="t menos"><h3>¿Qué te está trabando?</h3><p class="s">Elegí tu problema y te llevo a lo que uso yo para resolverlo.</p><div class="trabas"><a href="recursos#idea">No sé si mi idea sirve</a><a href="recursos#clientes">No consigo clientes</a><a href="recursos#ia">La IA me responde genérico</a><a href="recursos#tiempo">Repito tareas a mano</a><a href="recursos#videos">No sé qué publicar</a></div><a class="b w2" href="recursos">Ver los recursos</a></div>
-    <div class="t menos"><h3>Grabo un domingo. Publico toda la semana.</h3><p class="s">Así es una semana de contenido con mis sistemas:</p><ol class="ruta"><li>La IA me da ideas y guiones</li><li class="yo2">Grabo</li><li>La IA edita</li><li class="yo2">Yo reviso</li><li>Se programa</li><li>Se publica</li></ol><a class="b w2" href="sistemas">Ver los sistemas</a></div>
-  </div>
   <section class="w"><div class="f d" style="align-items:center">
     <img class="yo-f" src="foto.jpg" alt="Mateo Ulla" width="460" height="460">
     <div class="col"><h2>Te enseño lo que uso en <em>mi propio negocio.</em></h2>
