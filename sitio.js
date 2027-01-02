@@ -56,6 +56,19 @@ reps.forEach(r => {
   v.ontimeupdate = v.onseeked = pinta; v.onplay = v.onpause = v.onended = estado; pinta();
 });
 
+// Home: drag the line between the two profiles. It moves once by itself, so people see it can be dragged
+const pf = $('.v2 .pf');
+if (pf) {
+  const r = $(':scope > input', pf), pon = v => pf.style.setProperty('--x', v + '%'); let toco = false;
+  r.oninput = () => { toco = true; pon(r.value); };
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return; o.disconnect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t0 = performance.now();
+    (function f(t) { if (toco) return; const q = Math.max(0, (t - t0) / 2600), v = q < 1 ? 50 + 42 * Math.sin(q * 2 * Math.PI) : 50; pon(v); r.value = v; if (q < 1) requestAnimationFrame(f); })(t0);
+  }, { threshold: .5 }).observe(pf);
+}
+
 // Visit counter (goatcounter.com, no cookies). Empty: nothing loads. Put the site's code here to turn it on,
 // and add gc.zgo.at (script-src) and the goatcounter.com address (connect-src, img-src) to the CSP of every page
 const CONTADOR = '';
