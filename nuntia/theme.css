@@ -1,0 +1,21 @@
+/* Every color and shape of the site lives here. Change the look by editing this file only.
+   One red, for what you press. A mistake is never red: it has its own color and an icon. */
+@font-face{font-family:Figtree;src:url("Figtree.ttf") format("truetype");font-weight:300 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#e3e4df; --surface:#f2f3ef; --ink:#1b1c1a; --muted:#565852; --line:#cfd1c9; --field:#8b8e85;
+  --edge:#c3c5bd; --hole:inset 3px 3px 8px #c3c5bd,inset -3px -3px 8px #f2f3ef;
+  --red:#ff3b1f; --red-deep:#971703;
+  --accent:#e02a0e; --accent-strong:#b3230a; --on-accent:#fff; --accent-edge:#9c1b05; --accent-soft:#f8d9d0; --on-soft:#a3200a;
+  --good:#0f6b3a; --good-soft:#d3e6d6; --warn:#6f4600; --warn-soft:#f3e0b4; --bad:#8a1450; --bad-soft:#f0d6e0; --bad-edge:#560a30;
+  --cut:#e02a0e; --lane-keep:#1b1c1a; --lane-captions:#85887f; --lane-animations:#4b4d47; --lane-music:#6b6e65;
+  --radius:24px; --radius-s:14px; --font:Figtree,"Segoe UI",sans-serif;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#232422; --surface:#31332f; --ink:#f0f1ec; --muted:#a9aca3; --line:#454842; --field:#868a80;
+  --edge:#131412; --hole:inset 3px 3px 8px #131412,inset -3px -3px 8px #31332f;
+  --accent-strong:#ff8a72; --accent-soft:#4e241b; --on-soft:#ffab99; --accent-edge:#7d1503;
+  --good:#8fe0b0; --good-soft:#1f3d2c; --warn:#f5cb78; --warn-soft:#45361a; --bad:#ffb3d1; --bad-soft:#4b2237; --bad-edge:#2c0f1f;
+  --lane-keep:#f0f1ec; --lane-captions:#7c8076; --lane-animations:#c2c5bb; --lane-music:#90948a;
+}
