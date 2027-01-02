@@ -95,3 +95,10 @@ footer { border-top: 1px solid var(--line); padding: 18px 0; color: var(--soft);
 }
 @keyframes abre { from { opacity: 0; transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .nav details[open] div { animation: none; } }
+/* One rhythm for the home and the offer: --aire between blocks, --tit from a title to its content */
+main.ritmo { --aire: 112px; --tit: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aire); padding: 96px 0 var(--aire); }
+main.ritmo > * { padding-block: 0; margin-block: 0; } main.ritmo > section > h2:first-child:not(:only-child) { margin-bottom: 0; }
+.ritmo h2 + .g, .ritmo h1 + .g { margin-top: 16px; margin-bottom: 0; } .ritmo .c > .g + .b, .ritmo .c > .g + .dos { margin-top: 28px; }
+.ritmo .hero .dosp, .ritmo .tres-r ol, .ritmo .quien ul, .ritmo .pasos, .ritmo .preg, .ritmo .estilos fieldset { margin-top: var(--tit); } .ritmo .quien ul { margin-bottom: 32px; } .ritmo .cont { gap: 0; }
+@media (max-width: 860px) { main.ritmo { --aire: 72px; --tit: 26px; padding-top: 40px; } .ritmo h2 + .g, .ritmo h1 + .g { margin-top: 12px; } .ritmo .c > .g + .b, .ritmo .c > .g + .dos { margin-top: 22px; } .ritmo .quien ul { margin-bottom: 22px; } }
+.ritmo .t h2 + .g { margin-top: 0; }
