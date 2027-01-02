@@ -1,6 +1,5 @@
-// The public page: nothing here talks to a server. The videos are files, and "Probalo" is invented ideas.
+// The public page: nothing here talks to a server. The videos are files.
 const $ = s => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
 
 // light and dark
 const SUN = '<circle cx="12" cy="12" r="4.3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.600 17.600 19 19M5 19l1.4-1.4M17.600 6.400 19 5"/>', MOON = '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>';
@@ -17,30 +16,32 @@ frame.onpointerdown = e => { drag = true; frame.setPointerCapture(e.pointerId); 
 frame.onpointermove = e => drag && at(e);
 frame.onpointerup = frame.onpointercancel = () => { drag = false; };
 ln.onkeydown = e => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { cut(pos + d); e.preventDefault(); } };
-const label = () => { $("#play").textContent = fin.paused ? "Reproducir" : "Pausar"; $("#sound").textContent = fin.muted ? "Con sonido" : "Sin sonido"; };
+const label = () => { const en = root.lang === "en"; $("#play").textContent = fin.paused ? (en ? "Play" : "Reproducir") : en ? "Pause" : "Pausar"; $("#sound").textContent = fin.muted ? (en ? "Sound on" : "Con sonido") : en ? "Sound off" : "Sin sonido"; };
 fin.onplay = () => { raw.play().catch(() => { }); label(); };
 fin.onpause = () => { raw.pause(); label(); };
 fin.onvolumechange = label;
 $("#play").onclick = () => { held = !fin.paused; held ? fin.pause() : fin.play(); };
 $("#sound").onclick = () => { fin.muted = !fin.muted; if (fin.paused) { held = false; fin.play(); } };
 setInterval(() => { if (!fin.paused && !raw.seeking && Math.abs(raw.currentTime - fin.currentTime) > .07) raw.currentTime = fin.currentTime + .02; }, 300);
-label();
+
+// Spanish is what the page is written in; English is here. A video's title carries its own.
+const EN = { nav: "Your month of content", h1: "You talk.<br>It does the rest.", say: "Drag the red button. On the left, what I recorded. On the right, what I posted.", want: "I want my month of content", see: "See the videos",
+  a1: "What I record", a2: "With mistakes and silences.", b1: "What I post", b2: "No mistakes, with subtitles and animations.", how: "Step by step",
+  s1: "Ideas", s1t: "The AI suggests topics. You choose.", s2: "Script", s2t: "It writes it the way you talk.", s3: "Recording", s3t: "You talk to the camera with the script in sight.", s4: "Editing", s4t: "It cuts the mistakes, adds subtitles and animates.", s5: "Posting", s5t: "It gets scheduled on your networks, on the days you choose.",
+  wall: "These came out of Nuntia", beta: "It's still a beta", betat: "For now I use it myself, for my videos and my clients' videos. If you want your month of content, I make it with Nuntia and you see it finished before you pay. My videos and the offer page are in Spanish.", mine: "I want mine", by: "Nuntia, made by",
+  title: "Nuntia: you talk, it does the rest", theme: "Switch between light and dark", cmp: "Compare before and after" };
+const ES = { title: document.title, theme: $("#theme").title, cmp: ln.getAttribute("aria-label") };
+document.querySelectorAll("[data-t]").forEach(e => { ES[e.dataset.t] = e.innerHTML; });
+function speak(lang) {
+  const T = lang === "en" ? EN : ES, b = $("#lang"), other = lang === "en" ? "Pasar a español" : "Switch to English";
+  root.lang = lang; document.title = T.title; $("#theme").title = T.theme; $("#theme").setAttribute("aria-label", T.theme); ln.setAttribute("aria-label", T.cmp);
+  document.querySelectorAll("[data-t]").forEach(e => { e.innerHTML = T[e.dataset.t]; });
+  document.querySelectorAll("[data-en]").forEach(e => { e.dataset.es ??= e.textContent; e.textContent = e.dataset[lang]; });
+  b.textContent = lang === "en" ? "ES" : "EN"; b.lang = lang === "en" ? "es" : "en"; b.title = other; b.setAttribute("aria-label", other); label();
+}
+$("#lang").onclick = () => { const l = root.lang === "en" ? "es" : "en"; speak(l); try { localStorage.setItem("nuntia-lang", l); } catch { } };
+speak(root.lang);
 
 // only what's on screen plays
 const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) v.pause(); else if (v === fin ? !held : !calm) v.play().catch(() => { }); }), { rootMargin: "60px" });
 document.querySelectorAll("#fin,.wall6 video").forEach(v => seen.observe(v));
-
-// three touches
-const IDEAS = [["Un error que te hace perder clientes", "Te escriben, les pasás el precio y no contestan más. El problema no es el precio. Es que nunca les preguntaste qué necesitaban."], ["Lo que nadie te dice antes de abrir un local", "Todos te hablan del alquiler. Nadie te avisa que el primer mes vas a estar solo, mirando la puerta. Por eso conviene tener a quién venderle antes de abrir."], ["Cómo cobrar sin perseguir a nadie", "Si cada mes tenés que pedir que te paguen, el trato arrancó mal. La fecha de pago se acuerda antes de empezar, no después de entregar."]], WEEK = [["Lun", ""], ["Mar", "Carrusel"], ["Mié", "Short"], ["Jue", "Infografía"], ["Vie", "Short"], ["Sáb", "Carrusel"], ["Dom", "Video largo"]], TITLES = ["¿De qué querés hablar?", "Este es tu guion. Ahora grabalo.", "Tu semana está lista"];
-const button = (cls, text, go) => { const b = el("button", cls, ...(cls === "big1" ? [el("span", "", text)] : [text])); b.type = "button"; b.onclick = go; return b; };
-function step(n, idea = 0) {
-  const bar = el("div", "pgs", ...[0, 1, 2].map(i => el("i", i <= n ? "y" : ""))), title = el("h3", "", TITLES[n]);
-  bar.setAttribute("role", "img"); bar.setAttribute("aria-label", `${n + 1} de 3`); title.tabIndex = -1;
-  const offer = el("a", "b", "Quiero la mía"); offer.href = $(".beta .big1").href;
-  const body = [() => [el("div", "ops", ...IDEAS.map(([t], i) => button("", t, () => step(1, i))))], () => [el("div", "rec1", button("big1", "Grabar", () => step(2, idea)), el("p", "", `“${IDEAS[idea][1]}”`))],
-    () => [el("div", "wd", ...WEEK.map(([d, t]) => el("div", "dy", el("b", "", d), el("div", "", el("p", "", t || IDEAS[idea][0]), el("small", "ok", "Listo"))))), el("div", "acts", offer, button("b s", "Otra vez", () => step(0)))]][n]();
-  const first = !$("#try").childElementCount;
-  $("#try").replaceChildren(bar, title, ...body);
-  if (!first) title.focus({ preventScroll: true });
-}
-step(0);
